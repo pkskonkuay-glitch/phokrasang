@@ -54,7 +54,7 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}details.qe
 <p><button class="btn" id="go" style="width:100%">เข้าสู่ระบบ</button></p><div class="msg err hide" id="le"></div><div class="msg hide" id="li"></div></div>
 <div id="app" class="wrap hide"><div class="msg hide" id="bk" role="status"></div><nav class="mgs" aria-label="เมนูหลังบ้าน 5 กลุ่ม"><div class="mg"><span class="mgl">📨 รับเรื่องจากชาวบ้าน</span><button class="chip on" id="t1">เรื่องแจ้ง</button></div><div class="mg"><span class="mgl">📰 ข่าวและคลิป</span><button class="chip" id="t2">ข่าว • เรื่องเล่า • คลิป</button></div><div class="mg"><span class="mgl">🌾 เรื่องราวของชุมชน</span><button class="chip" id="t7">🌾 วิถีกวย 8 เสา</button><button class="chip" id="t4">🧶 ของดีบ้านเรา</button></div><div class="mg"><span class="mgl">🗣️ คลังภาษา</span><button class="chip" id="t3">คำศัพท์กวย</button></div><div class="mg"><span class="mgl">🩺 ตรวจและดูแล</span><button class="chip" id="t8">✅ ความสมบูรณ์ • เรื่องซ้ำ</button></div></nav><div id="p1"><p><input id="rq" placeholder="🔍 ค้นหาเรื่องแจ้ง: เลขเรื่อง หมวด รายละเอียด หน่วยงาน (เว้นวรรคเพื่อใส่หลายคำ)" aria-label="ค้นหาเรื่องแจ้ง"></p><div class="stats" id="st"></div><div class="stats" id="ft"></div><div id="ls"></div></div>
 <div id="p2" class="hide"><div class="c" id="cform"><h3 id="cft">โพสต์เนื้อหาใหม่</h3>
-<div class="row"><div><label for="ck">ประเภท</label><select id="ck"><option>ข่าวสาร</option><option>วิถีกวย</option><option>คลิป</option></select></div><div><label for="cd">วันที่</label><input id="cd" type="date"></div></div>
+<div class="row"><div><label for="ck">ประเภท</label><select id="ck"><option>ข่าวสาร</option><option>วิถีกวย</option><option>คลิป</option></select></div><div><label for="cd">วันที่</label><input id="cd" type="date"><button type="button" class="btn o" id="cdnow" style="margin-top:6px">📌 ตั้งเป็นวันนี้ (ขึ้นเป็นเรื่องล่าสุด)</button><p class="mute" style="margin:4px 0 0">รายการข่าวบนเว็บเรียงตาม “วันที่” ใหม่ → เก่า • วันเดียวกัน เรื่องที่กดบันทึกล่าสุดจะขึ้นก่อน • แก้เรื่องเก่าแล้วอยากให้ขึ้นบนสุด ให้กดปุ่มนี้</p></div></div>
 <input id="cx" type="hidden">
 <label for="cc">หมวด (เช่น สิทธิ์ที่ควรรู้, โครงการและบริการ, เตือนภัย, คนบ้านเรา, ประเพณี, ความเชื่อ)</label><input id="cc" list="cl"><datalist id="cl"><option>สิทธิ์ที่ควรรู้</option><option>โครงการและบริการ</option><option>เตือนภัย</option><option>คนบ้านเรา</option><option>ประเพณี</option><option>ความเชื่อ</option><option>วัฒน์กวย</option><option>คลิป</option></datalist>
 <details class="c" id="crecw"><summary><b>✍️ สูตรเขียนหัวข้อ 4 แบบ และข้อควรระวังเวลาย่อ</b> <span class="mute" id="crech"></span></summary><div id="crecb"></div></details>
@@ -165,6 +165,7 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}details.qe
 <div class="c hide" id="kwform"><h3 id="kwh">เพิ่มเรื่องใหม่</h3><p class="mute" id="kwcrumb"></p>
 <details class="hm hide" id="kwguide" open><summary>💡 หัวข้อนี้ควรมีอะไร (ไม่ต้องครบทุกข้อ เริ่มจากชื่อ + เล่าสั้นก็พอ)</summary><ul id="kwgl" style="margin:6px 0 0 18px;padding:0"></ul></details>
 <label for="kwd">ใส่ที่ไหน * <span class="mute">(เปลี่ยนได้ถ้าจะย้ายหัวข้อ)</span></label><select id="kwd"></select>
+<label for="kwaf">วางไว้ตำแหน่งไหนในหัวข้อนี้ <span class="mute">(เลือกแล้วระบบเรียงเลขให้เอง ไม่ต้องกดลูกศรทีหลัง)</span></label><select id="kwaf"></select><p class="mute" id="kwafn" style="margin:4px 0 0"></p>
 <div class="row"><div><label for="kwt">ชื่อเรื่อง *</label><input id="kwt" maxlength="120" placeholder="เช่น กะตาม (ปูนา)"></div><div><label for="kwk">ชื่อเรียกภาษากวย</label><input id="kwk" maxlength="120" placeholder="เช่น กะตาม"></div></div>
 <div class="msg warn hide" id="kwdup"></div>
 <div class="row kev hide"><div><label for="kww">ช่วงเวลา (แสดงบนการ์ด)</label><input id="kww" maxlength="60" placeholder="เช่น ขึ้น 15 ค่ำ เดือน 10"></div><div><label for="kwcal">นับตามปฏิทินไหน</label><select id="kwcal"><option value="">— เลือก —</option><option value="สุริยคติ">☀️ สุริยคติ (วันที่ตายตัว)</option><option value="จันทรคติ">🌙 จันทรคติ (ขึ้น/แรม ค่ำ เดือน … เปลี่ยนทุกปี)</option><option value="ตามเหตุการณ์ชีวิต">🧵 ตามเหตุการณ์ชีวิต (แสดงในละวาย)</option></select></div></div>
@@ -355,6 +356,7 @@ let CE=null,CP="";
 const tab=n=>{[1,2,3,4,7,8].forEach(i=>{$("p"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)});["p5","p6"].forEach(i=>$(i).classList.add("hide"));if(n===2)loadC();if(n===3)loadV();if(n===4)loadP();if(n===7)loadK();if(n===8)loadH()};
 $("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("t4").onclick=()=>tab(4);$("t7").onclick=()=>tab(7);$("t8").onclick=()=>tab(8);
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+$("cdnow").onclick=()=>{$("cd").value=today()};
 function cclear(){CE=null;CP="";["ct","cs","cb","cv","ci","cc","clb","cltx","clsx"].forEach(i=>$(i).value="");$("cf").value="";$("cpv").replaceChildren();$("ck").value="ข่าวสาร";$("cd").value=today();$("cx").value="";$("cp2").checked=true;$("cpn").checked=false;$("cft").textContent="โพสต์เนื้อหาใหม่";$("cm").className="msg hide";plClear();lkClear();if(window.__cnr)updCnt()   /* เรียกได้หลังตั้งค่าตัวนับเสร็จ (ดูท้ายส่วนเนื้อหาเว็บ) */}
 $("crs").onclick=cclear;cclear();
 $("cf").onchange=e=>{const f=e.target.files[0];if(!f){CP="";$("cpv").replaceChildren();return}
@@ -364,6 +366,7 @@ $("csv").onclick=async()=>{const b=$("csv"),m=$("cm");b.disabled=true;m.classNam
   { const bad=lint(item).filter(z=>z.lv==="bad"); if(bad.length&&!confirm("ยังมีข้อที่ควรแก้ก่อนเผยแพร่:\n• "+bad.map(z=>z.m).join("\n• ")+"\n\nบันทึกต่อไปเลยไหม? (กด ยกเลิก เพื่อกลับไปแก้)")){b.disabled=false;return} }
   if(lkBad)throw new Error("ลิงก์ที่ "+lkBad+" ต้องขึ้นต้นด้วย https:// (ตรวจช่องลิงก์เพิ่มเติม)");
   const dup=CL.find(z=>z.title===item.title&&z.cat!=="รูปแทรก"&&(!CE||z.id!==CE.id));if(dup&&!confirm("มีเรื่องชื่อ “"+item.title+"” อยู่แล้ว\nถ้าจะแก้เรื่องเดิม ให้กด ยกเลิก แล้วใช้ปุ่ม แก้ไข ในรายการด้านล่าง\nถ้าตั้งใจโพสต์ซ้ำ กด ตกลง")){b.disabled=false;return}
+  if(item.lbl&&item.pub){const dl=CL.find(z=>z.pub&&z.lbl&&String(z.lbl).trim()===item.lbl&&z.cat!=="รูปแทรก"&&(!CE||z.id!==CE.id));if(dl&&!confirm("ป้ายแถบรอง “"+item.lbl+"” ซ้ำกับเรื่อง “"+dl.title+"”\nถ้าสองเรื่องนี้ขึ้นภาพใหญ่หน้าแรกพร้อมกัน แถบ 01–06 จะเหมือนกัน (ระบบจะใช้ชื่อเรื่องแทนในช่องหลังให้ แต่ควรตั้งให้ต่างกัน)\nกด ตกลง เพื่อบันทึกต่อ • ยกเลิก เพื่อกลับไปแก้")){b.disabled=false;return}}
   const u=await call({action:"adminContentSave",item:item,photo:CP||undefined});
   if(!u.ok)throw new Error(u.error||"บันทึกไม่ได้");m.textContent="✅ บันทึกแล้ว"+(u.item.pub?" และเผยแพร่บนเว็บ":" (ฉบับร่าง ยังไม่เผยแพร่)");m.className="msg";cclear();loadC()}
  catch(x){m.textContent="⚠️ "+x.message;m.className="msg err"}b.disabled=false};
@@ -1068,7 +1071,15 @@ function kpillarUi(){const g=KG.find(g=>g.k===$("kwd").value),top=g?g.top:"",h=K
  const hid=KNOSCOPE.includes(top);document.querySelectorAll("#kwform .fxv").forEach(e=>e.classList.toggle("hide",hid));
  if(hid){const tg=$("kwtag");if(tg&&!tg.value)tg.closest(".klf").classList.add("hide")}
  if(typeof wbFill==="function"&&WBC)wbFill("kw",WBC)}
-$("kwd").onchange=()=>{kdestUi();kpillarUi()};
+$("kwd").onchange=()=>{kdestUi();kpillarUi();kafill()};
+/* v34: ช่องเลือกตำแหน่งวางเรื่อง — ลิสต์เรื่องในหัวข้อปลายทาง (เลขเดียวกับที่เห็นในรายการ) เลือก “วางหลังเรื่องที่ N” ได้เลย */
+function kbase(g){let n=0;for(const z of KG){if(z.top!==g.top)continue;if(z.k===g.k)break;if(z.kind==="link")continue;n+=KI.filter(x=>kkey(x)===z.k&&!kplan(x)).length}return n}
+function kafill(){const s=$("kwaf");if(!s)return;const dest=$("kwd").value,nt=$("kwafn");s.replaceChildren();
+ const g=KG.find(z=>z.k===dest);if(!g||g.kind==="link"){s.disabled=true;const o=el("option","","(เลือก “ใส่ที่ไหน” ก่อน)");o.value="";s.append(o);if(nt)nt.textContent="";return}
+ s.disabled=false;const same=!!KE&&kkey(KE)===dest,a=el("option","",same?"(คงตำแหน่งเดิมของเรื่องนี้)":"ท้ายสุดของหัวข้อนี้");a.value="";s.append(a);
+ const L=KI.filter(x=>kkey(x)===dest&&!kplan(x)).sort(ksortFn(g)),b=kbase(g),f=el("option","","บนสุดของหัวข้อ (เป็นเรื่องที่ "+(b+1)+")");f.value="first";s.append(f);
+ L.forEach((x,i)=>{if(KE&&x.store===KE.store&&String(x.it.id)===String(KE.it.id))return;const t=x.it.cat==="คองเกลย์"?kgTitle(x.it):x.it.title,o=el("option","","วางหลังเรื่องที่ "+(b+i+1)+" — "+String(t).slice(0,48));o.value=String(x.it.id);s.append(o)});
+ if(nt)nt.textContent=g.sub==="บุคคลสำคัญ"?"หัวข้อนี้เรียงตามบทบาทก่อน (พระ → ผู้นำท้องที่ → ปราชญ์ → ผู้ทำพิธี → อื่น ๆ → ผู้บันทึก) ตำแหน่งที่เลือกมีผลเฉพาะกลุ่มบทบาทเดียวกัน":(L.length?"หัวข้อนี้มี "+L.length+" เรื่อง เลขเรื่องตรงกับที่เห็นในรายการด้านล่าง":"หัวข้อนี้ยังไม่มีเรื่อง")}
 function kslots(){const box=$("kwph");box.replaceChildren();let last=-1;for(let i=0;i<5;i++)if(KP[i]||KU[i])last=i;
  for(let i=0;i<=Math.min(4,last+1);i++){const w=el("div","c");w.style.margin="6px 0";w.append(el("b","","ภาพที่ "+(i+1)));
   const src=KP[i]||imgSrc(KU[i]);if(src){const im=new Image();im.src=src;im.alt="ภาพที่ "+(i+1);im.style.cssText="display:block;max-width:100%;max-height:160px;border-radius:10px;margin:6px 0";im.onerror=()=>im.remove();w.append(im)}
@@ -1078,12 +1089,12 @@ function kslots(){const box=$("kwph");box.replaceChildren();let last=-1;for(let 
   if(src){const rb=el("button","btn o","✕ เอาภาพนี้ออก");rb.type="button";rb.style.color="#c93b2f";rb.onclick=()=>{KP.splice(i,1);KP.push("");KU.splice(i,1);KU.push("");KC.splice(i,1);KC.push("");kslots()};w.append(" ",rb);
    const ci=document.createElement("input");ci.maxLength=200;ci.value=KC[i]||"";ci.placeholder="คำบรรยาย • ผู้ถ่าย • ปี";ci.setAttribute("aria-label","คำบรรยายภาพที่ "+(i+1));ci.oninput=()=>{KC[i]=ci.value};ci.style.marginTop="6px";w.append(ci)}
   box.append(w)}}
-function kclear(){KE=null;KIMP=null;KU=["","","","",""];KP=["","","","",""];KC=["","","","",""];Object.values(KMAP).forEach(i=>$(i).value="");$("kwd").value="";["kwhide","kwhl","kwhh"].forEach(i=>$(i).checked=false);$("kwws").checked=true;$("kwh").textContent="เพิ่มเรื่องใหม่";$("kwdel").classList.add("hide");$("kwmsg").className="msg hide";$("kwdup").className="msg warn hide";kslots();kdestUi();krel()}
+function kclear(){KE=null;KIMP=null;KU=["","","","",""];KP=["","","","",""];KC=["","","","",""];Object.values(KMAP).forEach(i=>$(i).value="");$("kwd").value="";["kwhide","kwhl","kwhh"].forEach(i=>$(i).checked=false);$("kwws").checked=true;$("kwh").textContent="เพิ่มเรื่องใหม่";$("kwdel").classList.add("hide");$("kwmsg").className="msg hide";$("kwdup").className="msg warn hide";kslots();kdestUi();kafill();krel()}
 function kopen(x,dest){kclear();if(x){KE=x;const it=x.it;Object.keys(KMAP).forEach(k=>{if(it[k]!=null)$(KMAP[k]).value=it[k]});$("kwd").value=kkey(x);
   KU=[it.img||"",it.img2||"",it.img3||"",it.img4||"",it.img5||""];KC=[it.cap||"",it.cap2||"",it.cap3||"",it.cap4||"",it.cap5||""];
   $("kwhide").checked=!!it.hide;$("kwhh").checked=it.home==="hero";$("kwhl").checked=it.home==="hero"||it.home==="latest";$("kwh").textContent="แก้ไข: "+it.title;$("kwdel").classList.remove("hide")}
  else if(dest)$("kwd").value=dest;
- kslots();kdestUi();kpillarUi();wbOpen("kw");$("kwform").classList.remove("hide");$("kwform").scrollIntoView({behavior:"smooth"});krel();if(!x)$("kwt").focus()}
+ kslots();kdestUi();kpillarUi();kafill();wbOpen("kw");$("kwform").classList.remove("hide");$("kwform").scrollIntoView({behavior:"smooth"});krel();if(!x)$("kwt").focus()}
 $("kwcx").onclick=()=>{kclear();$("kwform").classList.add("hide")};
 $("kwdel").onclick=()=>{if(KE)kdelete(KE)};
 wbInit("kw");
@@ -1113,7 +1124,7 @@ $("kws").addEventListener("input",krelD);
 /* บันทึก */
 $("kwsv").onclick=async()=>{const b=$("kwsv"),m=$("kwmsg");b.disabled=true;m.className="msg hide";
  try{const dest=$("kwd").value;if(!dest)throw new Error("เลือกตำแหน่งที่จะใส่เรื่องนี้ก่อน (ช่อง “ใส่ที่ไหน”)");const ev=dest==="ev",store=ev?"ev":"lf";
-  const item={hide:$("kwhide").checked,home:homeVal("kw"),img:KU[0],img2:KU[1],img3:KU[2],img4:KU[3],img5:KU[4],cap:KC[0],cap2:KC[1],cap3:KC[2],cap4:KC[3],cap5:KC[4],after:""};
+  const item={hide:$("kwhide").checked,home:homeVal("kw"),img:KU[0],img2:KU[1],img3:KU[2],img4:KU[3],img5:KU[4],cap:KC[0],cap2:KC[1],cap3:KC[2],cap4:KC[3],cap5:KC[4],after:($("kwaf")||{}).value||""};
   (ev?KEVK:KLFK).forEach(k=>item[k]=$(KMAP[k]).value.trim());
   if(!item.title)throw new Error("กรุณาใส่ชื่อเรื่อง");{const lb=kpLkBad("kwcl");if(lb)throw new Error(lb)}
   if(ev){item.allow=true;item.clip=""}else{const pp=dest.split(":");item.cat=pp[1];item.sub=pp[2]||""}

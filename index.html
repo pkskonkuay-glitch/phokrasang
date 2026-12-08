@@ -936,7 +936,7 @@ m.style.backgroundImage=f.big?"url("+f.big+"),url("+f.img+")":"url("+f.img+")";m
 $("hh").textContent=f.t;$("hc").textContent=f.cat;$("hq").textContent=f.s;m.onclick=()=>openF(f);
 $("hn").querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===i));
 const p=$("hp");p.classList.remove("run");void p.offsetWidth;if(!htm)return;p.classList.add("run");clearTimeout(htm);htm=setTimeout(()=>rHero((hi+1)%HERO.length),6000)}
-function heroInit(){if(!HERO.length){$("hn").replaceChildren();return}$("hn").replaceChildren(...HERO.map((f,i)=>{const b=el("button");const n=el("b","","0"+(i+1));b.append(n,el("span","",f.lbl||f.t));/* ป้ายแถบรอง: ใช้ช่อง "ป้ายแถบรอง" จากหลังบ้านก่อน ไม่มีค่อยใช้ชื่อเรื่อง */b.onclick=()=>{htm=htm||1;rHero(i)};return b}));
+function heroInit(){if(!HERO.length){$("hn").replaceChildren();return}const seenL={};$("hn").replaceChildren(...HERO.map((f,i)=>{const b=el("button");const n=el("b","","0"+(i+1));let lb=f.lbl||f.t;const lk=String(lb).trim();if(seenL[lk])lb=f.t;seenL[lk]=1;/* v34: ป้ายซ้ำกับช่องก่อนหน้า (เช่น 01 และ 02 ใส่ "แจ้งข่าวโพธิ์กระสังข์" เหมือนกัน) → ช่องหลังใช้ชื่อเรื่องแทน */b.append(n,el("span","",lb));/* ป้ายแถบรอง: ใช้ช่อง "ป้ายแถบรอง" จากหลังบ้านก่อน ไม่มีค่อยใช้ชื่อเรื่อง */b.onclick=()=>{htm=htm||1;rHero(i)};return b}));
 const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;htm=rm?0:1;rHero(0);if(!rm){const hs=document.querySelector(".hs");hs.onmouseenter=()=>{clearTimeout(htm);$("hp").classList.remove("run")};hs.onmouseleave=()=>{htm=setTimeout(()=>rHero((hi+1)%HERO.length),6000);$("hp").classList.add("run")}}}
 const WT=["clips","mags","hub","about"];
 function wTab(id){if(WT.indexOf(id)<0)id="clips";WT.forEach(function(k){var p=document.getElementById(k),b=document.getElementById("wt-"+k),on=k===id;p.classList.toggle("hide",!on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1})}
@@ -1164,11 +1164,9 @@ function applyContent(items){
   (it.kind==="วิถีกวย"?aa:nn).unshift(o);
   const fe={key:o.k,kind:it.kind==="วิถีกวย"?"a":"n",t:o.title,lbl:String(it.lbl||SL[it.title]||"").trim(),cat:o.cat,s:o.sum||"",lt:o.ltitle,ls:o.lsum,img:o.img,o:o,y:y,at:it.at||"",pin:!!it.pin&&!old,real:!!(it.img||SI[it.title])&&!old};add.unshift(fe);
   if(SI[it.title]&&it.img&&it.img!==SI[it.title]){const t=new Image();t.onerror=()=>{o.img=SI[it.title];fe.img=o.img;rNews();rFeed()};t.src=it.img}});
- const hf=homeFeed();HSIG=hf.map(f=>f.key+(f.pin?"*":"")+(f.lt?"+":"")).join();[...hf].reverse().forEach(f=>add.unshift(f));const nid=f=>+String(f.key).replace(/\D/g,"")||0;add.sort((a,b)=>(b.at||"").localeCompare(a.at||"")||nid(b)-nid(a));   /* วันเดียวกัน → เรื่องที่เพิ่มทีหลัง (เลขรหัสมากกว่า) ขึ้นก่อน */   /* เรื่องวิถีชีวิต/ปีกวยที่ติ๊กขึ้นหน้าหลัก */
+ const hf=homeFeed();HSIG=hf.map(f=>f.key+(f.pin?"*":"")+(f.lt?"+":"")).join();[...hf].reverse().forEach(f=>add.unshift(f));add.sort((a,b)=>(b.at||"").localeCompare(a.at||""));   /* เรื่องวิถีชีวิต/ปีกวยที่ติ๊กขึ้นหน้าหลัก */
  news.splice(0,news.length,...nn);arts.splice(0,arts.length,...aa);DYNV=dv;
- /* CFG.feedTop: ชื่อเรื่อง (บางส่วนก็ได้) หรือรหัสเรื่อง ที่ต้องการให้ขึ้นต้นฟีด “ข่าว • คลิป ล่าสุด” เสมอ ไม่ว่าวันที่ในชีตจะเป็นวันไหน (ไม่กระทบภาพใหญ่ 6 ช่อง) */
- const tpk=[].concat(CFG.feedTop||[]).map(q=>add.find(f=>f.key===q||String(f.t).includes(q))).filter(Boolean),addF=tpk.length?[...new Set(tpk)].concat(add.filter(f=>!tpk.includes(f))):add;
- const mix=[];let vi=0;addF.forEach((f,i)=>{mix.push(f);if(i%3===2&&ff[vi])mix.push(ff[vi++])});while(vi<ff.length)mix.push(ff[vi++]);   // คลิปแนะนำแทรกทุก 3 เรื่อง
+ const mix=[];let vi=0;add.forEach((f,i)=>{mix.push(f);if(i%3===2&&ff[vi])mix.push(ff[vi++])});while(vi<ff.length)mix.push(ff[vi++]);   // คลิปแนะนำแทรกทุก 3 เรื่อง
  FEED.splice(0,FEED.length,...mix);
  const byT={};add.forEach(f=>byT[f.t]=f);
 /* ช่องที่ 6 ล็อกไว้ให้เรื่องใน CFG.heroLock (ค่าเริ่มต้น n0 = เรื่อง 250 ล้านบาท) เรื่องใหม่ที่ปักหมุดจะเข้าช่อง 1–5 ดันตัวท้ายของช่อง 1–5 ออก
@@ -1589,7 +1587,7 @@ a.card:hover{border-color:transparent}
 .fc h3{padding:12px 2px 6px;height:calc(4.5em + 18px)}
 .fc .fm{margin:0 2px;border-top:0;padding:2px 0 10px}
 .card .in{padding:12px 2px 6px}
-.vc h3{padding:10px 2px 8px}
+.vc h3{padding:10px 2px 0;margin-bottom:8px}
 /* หน้าอ่านเรื่อง: ไม่ใส่กล่องกรอบรอบเนื้อหา ภาพกว้างเต็มแนวข้อความ มุมนุ่ม ๆ */
 .panel.read{background:transparent;border:0;box-shadow:none;padding:4px 2px}
 .pf,.gf{margin:26px 0}
@@ -1605,7 +1603,7 @@ a.card:hover{border-color:transparent}
 .fc:hover,.fc:focus-visible,a.card:hover,.card[role=link]:hover{border-color:var(--gold,#fc8c2c);box-shadow:0 10px 24px -12px rgba(14,80,70,.35);transform:translateY(-2px)}
 .fc:focus-visible,a.card:focus-visible{outline:3px solid var(--gold,#fc8c2c);outline-offset:2px}
 .fc .fi,.card .thumb{border-radius:13px;box-shadow:none}
-.fc h3{padding:12px 8px 6px;height:calc(4.5em + 18px)}
+.fc h3{padding:12px 8px 0;margin:0 0 6px;height:calc(4.5em + 12px)}   /* v34: ย้ายช่องว่างล่างจาก padding เป็น margin — padding ล่างทำให้บรรทัดที่ 4 โผล่ครึ่งบรรทัดใต้ข้อความที่ตัดด้วย … */
 .card .in{padding:12px 8px 8px}
 /* แถบท้ายกรอบ: หมวด (ซ้าย) • ยอดอ่าน (ขวา) คั่นด้วยเส้นบาง */
 .fc .fm{margin:auto 8px 0!important;padding:10px 0 6px!important;border-top:1px solid color-mix(in srgb,var(--fr) 70%,transparent);font-size:13.5px;line-height:1.45;color:var(--mute,#4a6b65);align-items:center;gap:8px}
@@ -1616,7 +1614,7 @@ a.card:hover{border-color:transparent}
 @media(max-width:480px){.fc,.card{border-radius:18px;padding:7px}.fc .fm{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fc,.card{transition:none}.fc:hover,a.card:hover,.card[role=link]:hover{transform:none}}
 /* v7: คำอธิบายฉบับเต็มใต้หัวข้อในการ์ดรายการ (แสดงเฉพาะเรื่องที่ใส่คำอธิบายฉบับเต็ม) */
-.fc .fd{margin:0;padding:0 8px 10px;font-size:14px;line-height:1.6;color:var(--mute,#4a6b65);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc .fd{margin:0 0 10px;padding:0 8px;font-size:14px;line-height:1.6;color:var(--mute,#4a6b65);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .fc .fd+.fm{margin-top:auto}
 </style>
 <script>
