@@ -1245,7 +1245,7 @@ function applyContent(items){
  const hf=homeFeed();HSIG=hf.map(f=>f.key+(f.pin?"*":"")+(f.lt?"+":"")).join();[...hf].reverse().forEach(f=>add.unshift(f));const nid=f=>+String(f.key).replace(/\D/g,"")||0;add.sort((a,b)=>(b.at||"").localeCompare(a.at||"")||nid(b)-nid(a));   /* วันเดียวกัน → เรื่องที่เพิ่มทีหลัง (เลขรหัสมากกว่า) ขึ้นก่อน */   /* เรื่องวิถีชีวิต/ปีกวยที่ติ๊กขึ้นหน้าหลัก */
  news.splice(0,news.length,...nn);arts.splice(0,arts.length,...aa);DYNV=dv;
  /* CFG.feedTop: ชื่อเรื่อง (บางส่วนก็ได้) หรือรหัสเรื่อง ที่ต้องการให้ขึ้นต้นฟีด “ข่าว • คลิป ล่าสุด” เสมอ ไม่ว่าวันที่ในชีตจะเป็นวันไหน (ไม่กระทบภาพใหญ่ 6 ช่อง) */
- const tpk=[].concat(CFG.feedTop||[]).map(q=>add.find(f=>f.key===q||String(f.t).includes(q))).filter(Boolean),addF=tpk.length?[...new Set(tpk)].concat(add.filter(f=>!tpk.includes(f))):add;
+ const _tdy=new Date(Date.now()+252e5).toISOString().slice(0,10),tpk=[].concat(CFG.feedTop||[]).map(q=>{const p=String(q).split("|"),q0=p[0].trim(),u=(p[1]||"").trim();if(!q0||(/^\d{4}-\d{2}-\d{2}$/.test(u)&&u<_tdy))return null;return add.find(f=>f.key===q0||String(f.t).includes(q0))}).filter(Boolean),addF=tpk.length?[...new Set(tpk)].concat(add.filter(f=>!tpk.includes(f))):add;
  const mix=[];let vi=0;addF.forEach((f,i)=>{mix.push(f);if(i%3===2&&ff[vi])mix.push(ff[vi++])});while(vi<ff.length)mix.push(ff[vi++]);   // คลิปแนะนำแทรกทุก 3 เรื่อง
  FEED.splice(0,FEED.length,...mix);
  const byT={};add.forEach(f=>byT[f.t]=f);
