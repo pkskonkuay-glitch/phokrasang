@@ -57,13 +57,22 @@ function keyedFromContent(have, contentItems) {
   return out;
 }
 
+// บทความทางอีศานจาก data/mags.json → หน้าแชร์ s/m<รหัส>.html (เฉพาะรายการที่เปิดเนื้อเต็มในเว็บ)
+function magItems() {
+  const j = readJson("data", "mags.json"); if (!j || !Array.isArray(j.issues)) return [];
+  return j.issues.filter(m => m && m.id && m.title && m.open !== false && Array.isArray(m.blocks) && m.blocks.length).map(m => ({
+    k: "m" + m.id, route: "mag", title: m.title + " | ทางอีศาน ฉบับที่ " + m.no, sum: m.sum, img: m.share || m.cover || "", at: ""
+  }));
+}
+
 function page(it) {
   const title = clip(it.title, 90) + " | " + SITE;
   const desc = clip(it.sum || it.title, 200);
   const img = absImg(it.img);
   const url = BASE + "s/" + encodeURIComponent(it.k) + ".html";
-  const read = BASE + "#/read/" + encodeURIComponent(it.k);
-  const dest = BASE + "?s=\u0000#/read/" + encodeURIComponent(it.k);
+  const rt = it.route || "read";   // read = เรื่องจากหลังบ้าน, mag = บทความทางอีศาน (data/mags.json)
+  const read = BASE + "#/" + rt + "/" + encodeURIComponent(it.k.replace(/^m(?=\d)/, it.route === "mag" ? "" : "m"));
+  const dest = BASE + "?s=\u0000#/" + rt + "/" + encodeURIComponent(it.k.replace(/^m(?=\d)/, it.route === "mag" ? "" : "m"));
   const date = (String(it.at || "").match(/^\d{4}-\d{2}-\d{2}/) || [])[0];
   // ข้อมูลโครงสร้างบทความ ให้ Google เข้าใจว่าหน้านี้คือเรื่องอะไร (หน้านี้ยังเด้งไปเว็บหลักสำหรับคนทั่วไป จึงไม่รับประกันอันดับ)
   const org = { "@type": "Organization", name: SITE, url: BASE, logo: { "@type": "ImageObject", url: BASE + "icons/icon-512.png" } };
@@ -153,7 +162,7 @@ function page(it) {
   // ===== sitemap.xml =====
   const today = new Date().toISOString().slice(0, 10);
   const lm = d => { const m = String(d || "").match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : today; };
-  const urls = [[BASE, today], [BASE + "vocab.html", today], [BASE + "album.html", today], [BASE + "privacy.html", today]].concat(items.map(i => [BASE + "s/" + encodeURIComponent(i.k) + ".html", lm(i.at)]));
+  const urls = [[BASE, today], [BASE + "vocab.html", today], [BASE + "album.html", today], [BASE + "privacy.html", today]].concat(items.concat(magItems()).map(i => [BASE + "s/" + encodeURIComponent(i.k) + ".html", lm(i.at)]));
   fs.writeFileSync(path.join(__dirname, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => "<url><loc>" + esc(u[0]) + "</loc><lastmod>" + u[1] + "</lastmod></url>").join("\n") + "\n</urlset>\n");
   fs.writeFileSync(path.join(__dirname, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n");
   // ===== เลื่อนเลขเวอร์ชันของ service worker อัตโนมัติ เมื่อไฟล์หลักเปลี่ยน =====
@@ -174,6 +183,7 @@ function page(it) {
   const okGroup = f => f.startsWith("ev-") ? !!e : f.startsWith("p-") ? !!p : f.startsWith("lf-") ? !!lf : /^c\d/.test(f) ? !!c : false;
   fs.readdirSync(dir).filter(f => f.endsWith(".html") && !keep.has(f) && !archKeys.has(f) && okGroup(f)).forEach(f => fs.unlinkSync(path.join(dir, f)));
   items.forEach(it => fs.writeFileSync(path.join(dir, it.k + ".html"), page(it)));
+  magItems().forEach(it => fs.writeFileSync(path.join(dir, it.k + ".html"), page(it)));
   console.log("สร้างหน้าแชร์ " + items.length + " เรื่อง");
   finish();
 })();

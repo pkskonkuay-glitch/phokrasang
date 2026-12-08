@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>หลังบ้านทางอีศาน — ที่นี่โพธิ์กระสังข์</title>
+<style>
+@font-face{font-family:Boon;src:url(fonts/Boon-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Boon;src:url(fonts/Boon-Bold.woff2) format("woff2");font-weight:700}
+:root{--ink:#16302b;--mute:#5a6f6a;--line:#cfe0dc;--bg:#eef6f4;--card:#fff;--hero:#0e5046;--gold:#fc8c2c;--warn:#b34700}
+*{box-sizing:border-box}body{margin:0;font:18px/1.7 Boon,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--hero);color:#fff;padding:14px 18px}header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:15px;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:18px;margin:14px 0 6px}
+button,.btn{font:700 17px Boon,system-ui,sans-serif;border:0;border-radius:10px;padding:9px 16px;background:var(--gold);color:#241a00;cursor:pointer}
+button.s{background:var(--hero);color:#fff}button.g{background:#e3efec;color:var(--ink)}button.r{background:#fde3d6;color:var(--warn)}button.sm{padding:5px 11px;font-size:15px}
+button:disabled{opacity:.5}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:18px/1.6 Boon,system-ui,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}label{display:block;font-weight:700;margin:12px 0 4px}label small{font-weight:400;color:var(--mute)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}.chk{display:flex;gap:10px;align-items:center;font-weight:700;margin:10px 0}.chk input{width:22px;height:22px}
+.it{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it img,.it .nb{width:54px;border-radius:4px;display:block}.it .nb{background:#b34700;color:#fff;text-align:center;font-weight:700;padding:10px 0;font-size:20px}
+.it b{display:block;line-height:1.4}.it small{color:var(--mute)}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.blk{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdfc}.blk .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.blk .tg{font-weight:700;color:var(--hero)}.blk img{max-width:100%;max-height:200px;border-radius:8px;display:block;margin:6px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.bar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;z-index:5}
+.note{background:#fff6e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:16px}.ok{background:#e1f5ea;border-color:#9ed5b4}
+.mute{color:var(--mute);font-size:15px}.hide{display:none!important}ol{padding-left:22px}code{background:#eef2f1;padding:1px 6px;border-radius:5px}
+</style></head><body>
+<header><h1>หลังบ้านทางอีศาน</h1><p>เพิ่ม/แก้ฉบับและบทความย้อนหลัง แล้วดาวน์โหลดชุดไฟล์ไปอัปขึ้น GitHub (หน้านี้เตรียมไฟล์ให้เท่านั้น ยังไม่เผยแพร่จนกว่าจะอัป)</p></header>
+<main>
+<div id="msg"></div>
+<section id="listView">
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">รายการบทความ <span id="cnt" class="mute"></span></h2><button class="s" id="addBtn">+ เพิ่มบทความ/ฉบับใหม่</button></div><div id="items"></div></div>
+ <div class="card"><h2>เผยแพร่ขึ้นเว็บ</h2>
+  <p>กด "ดาวน์โหลดชุดไฟล์" จะได้ไฟล์ <code>mags-upload.zip</code> ที่มี <code>data/mags.json</code> และภาพที่เพิ่มใหม่</p>
+  <div class="acts"><button class="s" id="zipBtn">ดาวน์โหลดชุดไฟล์ (zip)</button><button class="g" id="jsonBtn">ดาวน์โหลดเฉพาะ mags.json</button><button class="r" id="resetBtn">ทิ้งฉบับร่าง โหลดจากเว็บใหม่</button></div>
+  <ol class="mute" style="margin-top:12px"><li>แตกไฟล์ zip บนเครื่อง จะได้โฟลเดอร์ <code>data</code> และ <code>img</code></li><li>เปิด GitHub → repo <code>phokrasang</code> → Add file → Upload files แล้วลากโฟลเดอร์ทั้งสองลงไป (ไฟล์ชื่อซ้ำจะถูกทับ)</li><li>กด Commit changes รอประมาณ 1–2 นาที แล้วเปิดเว็บดู</li><li>เมื่ออัปแล้ว กด "ทิ้งฉบับร่าง โหลดจากเว็บใหม่" เพื่อเริ่มจากข้อมูลล่าสุด</li></ol></div>
+</section>
+<section id="editView" class="hide"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="class")e.className=a[x];else if(x.startsWith("on"))e[x]=a[x];else if(x==="value")e.value=a[x];else if(x==="checked")e.checked=!!a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const DB={open(){return new Promise((ok,no)=>{const r=indexedDB.open("kp-mags",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+ async get(k){const d=await this.open();return new Promise((ok,no)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})},
+ async set(k,v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
+ async del(k){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}};
+let S={data:{fb:"https://www.facebook.com/profile.php?id=100064004983025",site:"https://www.e-shann.com",by:"เรื่อง/ภาพ : ขวัญชิต โพธิ์กระสังข์ เครือข่ายสื่อสาธารณะท้องถิ่นคนชายแดน",issues:[]},pending:{}},cur=null,curNew=false,dirty=false;
+const say=(t,c)=>{const m=$("msg");m.replaceChildren();if(t)m.append(h("div",{class:"note "+(c||"")},t))};
+async function persist(){try{await DB.set("state",S)}catch(e){say("เก็บฉบับร่างในเครื่องไม่ได้ (โหมดส่วนตัว?) กรุณาดาวน์โหลดไฟล์ก่อนปิดหน้านี้")}}
+async function boot(){let d=null;try{d=await DB.get("state")}catch(e){}
+ if(d&&d.data&&Array.isArray(d.data.issues)){S=d;say("พบฉบับร่างที่ยังไม่ได้เผยแพร่ในเครื่องนี้ (ภาพที่เพิ่มรอไว้ "+Object.keys(S.pending||{}).length+" ภาพ)")}
+ else await fromWeb();render()}
+async function fromWeb(){try{const r=await fetch("data/mags.json",{cache:"no-cache"});if(!r.ok)throw 0;const j=await r.json();if(!j||!Array.isArray(j.issues))throw 0;S={data:j,pending:{}};await persist()}catch(e){say("โหลด data/mags.json จากเว็บไม่ได้ (เปิดหน้านี้จากเว็บจริงหรือผ่านเซิร์ฟเวอร์) เริ่มจากรายการว่าง")}}
+function sorted(){return S.data.issues.slice().sort((a,b)=>b.no-a.no||String(a.id).localeCompare(String(b.id)))}
+const imgSrc=p=>S.pending[p]||p;
+function render(){const L=sorted();$("cnt").textContent="("+L.length+" รายการ)";$("items").replaceChildren(...L.map(m=>{
+ const th=m.cover?h("img",{src:imgSrc(m.cover),alt:"",onerror(){this.replaceWith(h("div",{class:"nb"},String(m.no)))}}):h("div",{class:"nb"},String(m.no));
+ const st=(m.open!==false&&m.blocks&&m.blocks.length)?"มีเนื้อเต็ม "+m.blocks.length+" บล็อก":"ยังไม่มีเนื้อเต็ม";
+ return h("div",{class:"it"},th,h("div",{},h("b",{},"ฉบับ "+m.no+" • "+m.title),h("small",{},m.month+" • หน้า "+m.pages+" • "+st+(m.home?" • ขึ้นหน้าแรก":""))),h("div",{class:"acts"},h("button",{class:"sm s",onclick:()=>edit(m.id)},"แก้ไข"),h("button",{class:"sm r",onclick:()=>del(m.id)},"ลบ")))}))}
+async function del(id){if(!confirm("ลบรายการนี้ออกจากฉบับร่าง? (ไฟล์ภาพที่อัปไปแล้วบน GitHub ไม่ถูกลบ)"))return;S.data.issues=S.data.issues.filter(x=>x.id!==id);await persist();render()}
+$("addBtn").onclick=()=>{const no=Math.max(0,...S.data.issues.map(x=>x.no))+1;edit(null,{id:String(no),no,month:"",title:"",pages:"",cat:"",sum:"",cover:"",full:"",open:true,home:false,until:"",lead:"",share:"",blocks:[]})};
+function edit(id,fresh){curNew=!!fresh;cur=fresh||JSON.parse(JSON.stringify(S.data.issues.find(x=>x.id===id)));dirty=false;$("listView").classList.add("hide");$("editView").classList.remove("hide");say("");form();window.scrollTo(0,0)}
+function back(){if(dirty&&!confirm("มีการแก้ที่ยังไม่ได้บันทึก ออกโดยไม่บันทึก?"))return;$("editView").classList.add("hide");$("listView").classList.remove("hide");render();window.scrollTo(0,0)}
+async function pick(file,maxW){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,maxW/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82))};im.onerror=()=>rej(new Error("อ่านภาพไม่ได้"));im.src=u})}
+const uid=()=>Math.random().toString(36).slice(2,8);
+const safeId=v=>String(v).trim().replace(/[^A-Za-z0-9_-]/g,"");
+function field(lbl,key,opt){opt=opt||{};const i=opt.area?h("textarea",{}):h("input",{type:opt.type||"text"});i.value=cur[key]==null?"":cur[key];if(opt.ph)i.placeholder=opt.ph;if(opt.list)i.setAttribute("list",opt.list);if(opt.dis)i.disabled=true;
+ i.oninput=()=>{cur[key]=opt.num?(+i.value||0):i.value;dirty=true};return h("div",{},h("label",{},lbl,opt.hint?h("small",{}," "+opt.hint):null),i)}
+function imgPick(onset,label){const f=h("input",{type:"file",accept:"image/*"});f.onchange=async()=>{if(!f.files[0])return;try{const p="img/mags/"+safeId(cur.id)+"/"+uid()+".jpg";S.pending[p]=await pick(f.files[0],1200);onset(p);dirty=true;form()}catch(e){alert(e.message)}};return h("div",{},h("label",{},label),f)}
+function form(){const v=$("editView");v.replaceChildren();
+ const cats=[...new Set(S.data.issues.map(x=>x.cat).filter(Boolean))];
+ const idi=field("รหัสบทความ (ภาษาอังกฤษ/ตัวเลข)","id",{hint:curNew?"ตั้งครั้งเดียว ใช้ในลิงก์ เช่น 176 หรือ 163-2":"แก้ไม่ได้ เพราะเป็นส่วนของลิงก์",dis:!curNew});
+ v.append(h("div",{class:"card"},h("button",{class:"g",onclick:back},"← กลับรายการ"),h("h2",{style:"margin-top:12px"},curNew?"เพิ่มบทความใหม่":"แก้ไข ฉบับ "+cur.no),
+  h("div",{class:"row"},field("เลขฉบับ","no",{type:"number",num:1}),field("เดือน ปี","month",{ph:"เช่น ธ.ค. 2569"}),field("หน้า","pages",{ph:"เช่น 60–68"})),idi,
+  field("ชื่อบทความ","title",{hint:"ใช้ : คั่นชื่อหลักกับชื่อรอง",ph:"รอยไถ สายสิญจน์ และลานเล่น : ลมหายใจ..."}),
+  field("หมวด","cat",{list:"cats"}),h("datalist",{id:"cats"},cats.map(c=>h("option",{value:c}))),
+  field("สรุปสั้น 1–2 ประโยค","sum",{area:1,hint:"ขึ้นในรายการ การ์ด และตอนแชร์"}),
+  field("ลิงก์ฉบับเต็มของฉบับนี้","full",{hint:"เว้นว่าง = ใช้เพจทางอีศานที่ตั้งไว้",ph:"https://..."})));
+ const cv=h("div",{class:"card"},h("h2",{},"ปกนิตยสาร"));
+ if(cur.cover)cv.append(h("img",{src:imgSrc(cur.cover),style:"max-width:160px;border-radius:6px;display:block;margin-bottom:8px",alt:""}),h("div",{class:"mute"},cur.cover));
+ const f=h("input",{type:"file",accept:"image/*"});f.onchange=async()=>{if(!f.files[0])return;try{const p="img/mags/"+safeId(cur.id)+"/cover.jpg";S.pending[p]=await pick(f.files[0],480);cur.cover=p;dirty=true;form()}catch(e){alert(e.message)}};
+ const covers=[...new Set(S.data.issues.filter(x=>x.cover&&x.id!==cur.id).map(x=>x.cover))];
+ const sel=h("select",{onchange(){if(this.value){cur.cover=this.value;dirty=true;form()}}},h("option",{value:""},"— ใช้ปกเดียวกับรายการอื่น —"),covers.map(c=>h("option",{value:c},c)));
+ cv.append(h("label",{},"อัปโหลดปก ",h("small",{},"ระบบย่อเป็นกว้าง 480 px ให้เอง")),f,h("div",{style:"margin-top:8px"},sel),cur.cover?h("div",{style:"margin-top:8px"},h("button",{class:"sm r",onclick:()=>{cur.cover="";dirty=true;form()}},"เอาปกออก")):null);v.append(cv);
+ v.append(h("div",{class:"card"},h("h2",{},"การแสดงผลในเว็บ"),
+  h("label",{class:"chk"},h("input",{type:"checkbox",checked:cur.open!==false,onchange(){cur.open=this.checked;dirty=true}}),"เปิดเนื้อเต็มให้อ่านในเว็บ ",h("small",{style:"font-weight:400"},"(ปิด = โชว์เฉพาะสรุป+ลิงก์ไปนิตยสาร ใช้เมื่อยังไม่ได้รับอนุญาตลงเนื้อเต็ม)")),
+  h("label",{class:"chk"},h("input",{type:"checkbox",checked:!!cur.home,onchange(){cur.home=this.checked;dirty=true}}),"ขึ้นแถบเล็กหน้าแรก"),
+  field("ขึ้นหน้าแรกถึงวันที่","until",{type:"date",hint:"เว้นว่าง = ขึ้นตลอด"}),
+  field("คำโปรย (ย่อหน้าเปิดตัวใหญ่)","lead",{area:1}),
+  (()=>{const imgs=allImgs();return h("div",{},h("label",{},"ภาพตอนแชร์ลิงก์ใน LINE/Facebook ",h("small",{},"ภาพแนวนอนจะสวยกว่า")),h("select",{onchange(){cur.share=this.value;dirty=true}},h("option",{value:""},"ใช้ปก"),imgs.map(p=>{const o=h("option",{value:p},p);if(cur.share===p)o.selected=true;return o})))})()));
+ const bk=h("div",{class:"card"},h("h2",{},"เนื้อบทความ ("+cur.blocks.length+" บล็อก)"));
+ bk.append(h("div",{class:"note"},h("b",{},"ทางลัด: "),"วางเนื้อทั้งบทความในกล่องข้างล่าง แล้วกด \"แปลงเป็นบล็อก\" — เว้นบรรทัดว่างระหว่างย่อหน้า, ขึ้นต้นบรรทัดด้วย ",h("code",{},"## ")," = หัวข้อย่อย, ",h("code",{},"> คำพูด | ชื่อผู้พูด")," = คำพูดเด่น, ",h("code",{},"== ")," = ข้อความปิดท้าย แล้วค่อยเติมภาพทีหลัง"));
+ const ta=h("textarea",{style:"min-height:150px",placeholder:"วางเนื้อบทความที่นี่…"});bk.append(ta,h("div",{style:"margin:8px 0 14px"},h("button",{class:"s",onclick:()=>{const out=bulk(ta.value);if(!out.length){alert("ไม่มีข้อความให้แปลง");return}cur.blocks.push(...out);dirty=true;form()}},"แปลงเป็นบล็อก (ต่อท้าย)")));
+ cur.blocks.forEach((b,i)=>bk.append(blk(b,i)));
+ bk.append(h("div",{class:"acts",style:"margin-top:12px"},...[["h","+ หัวข้อย่อย"],["p","+ ย่อหน้า"],["img","+ ภาพเดี่ยว"],["pair","+ ภาพคู่"],["q","+ คำพูดเด่น"],["end","+ ปิดท้าย"]].map(([t,l])=>h("button",{class:"g sm",onclick:()=>{cur.blocks.push(t==="img"?{t,src:"",cap:""}:t==="pair"?{t,a:{src:"",cap:""},b:{src:"",cap:""}}:t==="q"?{t,x:"",by:""}:{t,x:""});dirty=true;form()}},l))));
+ v.append(bk);
+ v.append(h("div",{class:"bar"},h("button",{class:"s",onclick:save},"บันทึกรายการนี้ไว้ในฉบับร่าง"),h("button",{class:"g",onclick:back},"ยกเลิก")))}
+function allImgs(){const o=[];cur.blocks.forEach(b=>{if(b.t==="img"&&b.src)o.push(b.src);if(b.t==="pair"){if(b.a.src)o.push(b.a.src);if(b.b.src)o.push(b.b.src)}});return o}
+function bulk(t){const out=[];String(t).replace(/\r/g,"").split(/\n\s*\n/).forEach(par=>{par=par.trim();if(!par)return;
+ par.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("## "))out.push({t:"h",x:l.slice(3).trim()});else if(l.startsWith("> ")){const q=l.slice(2).split(" | ");out.push({t:"q",x:q[0].trim(),by:(q[1]||"").trim()})}else if(l.startsWith("== "))out.push({t:"end",x:l.slice(3).trim()});else out.push({t:"p",x:l})})});return out}
+function move(i,d){const j=i+d;if(j<0||j>=cur.blocks.length)return;[cur.blocks[i],cur.blocks[j]]=[cur.blocks[j],cur.blocks[i]];dirty=true;form()}
+const NM={h:"หัวข้อย่อย",p:"ย่อหน้า",img:"ภาพเดี่ยว",pair:"ภาพคู่",q:"คำพูดเด่น",end:"ปิดท้าย"};
+function txt(o,k,area,ph){const i=area?h("textarea",{}):h("input",{type:"text"});i.value=o[k]||"";if(ph)i.placeholder=ph;i.oninput=()=>{o[k]=i.value;dirty=true};return i}
+function imgBox(o){const w=h("div",{});if(o.src)w.append(h("img",{src:imgSrc(o.src),alt:""}),h("div",{class:"mute"},o.src));
+ const f=h("input",{type:"file",accept:"image/*"});f.onchange=async()=>{if(!f.files[0])return;try{const p="img/mags/"+safeId(cur.id)+"/"+uid()+".jpg";S.pending[p]=await pick(f.files[0],1200);o.src=p;dirty=true;form()}catch(e){alert(e.message)}};
+ w.append(f,h("label",{},"คำบรรยายภาพ"),txt(o,"cap",false,"อธิบายภาพสั้น ๆ ให้คนที่ไม่ได้อยู่ในเหตุการณ์เข้าใจ"));return w}
+function blk(b,i){const c=h("div",{class:"blk"});
+ c.append(h("div",{class:"top"},h("span",{class:"tg"},(i+1)+". "+NM[b.t]),h("span",{class:"acts"},h("button",{class:"g sm",onclick:()=>move(i,-1)},"▲"),h("button",{class:"g sm",onclick:()=>move(i,1)},"▼"),h("button",{class:"r sm",onclick:()=>{if(confirm("ลบบล็อกนี้?")){cur.blocks.splice(i,1);dirty=true;form()}}},"ลบ"))));
+ if(b.t==="h")c.append(txt(b,"x"));else if(b.t==="p"||b.t==="end")c.append(txt(b,"x",true));
+ else if(b.t==="q")c.append(txt(b,"x",true),h("label",{},"ผู้พูด"),txt(b,"by",false,"ชื่อ ตำแหน่ง"));
+ else if(b.t==="img")c.append(imgBox(b));else if(b.t==="pair")c.append(h("div",{class:"pair"},imgBox(b.a),imgBox(b.b)));return c}
+async function save(){const id=safeId(cur.id);if(!id){alert("ใส่รหัสบทความเป็นภาษาอังกฤษ/ตัวเลข");return}
+ if(curNew&&S.data.issues.some(x=>x.id===id)){alert("รหัสนี้มีอยู่แล้ว กรุณาเปลี่ยน");return}
+ if(!cur.title.trim()){alert("ใส่ชื่อบทความ");return}if(!cur.no){alert("ใส่เลขฉบับ");return}
+ cur.id=id;cur.blocks=cur.blocks.filter(b=>b.t==="pair"||b.t==="img"?true:(b.x||"").trim());
+ const k=S.data.issues.findIndex(x=>x.id===id);if(k>=0)S.data.issues[k]=cur;else S.data.issues.push(cur);
+ S.data.updated=new Date().toISOString().slice(0,10);await persist();dirty=false;$("editView").classList.add("hide");$("listView").classList.remove("hide");render();say("บันทึกในฉบับร่างแล้ว — อย่าลืมกด \"ดาวน์โหลดชุดไฟล์\" แล้วอัปขึ้น GitHub เมื่อพร้อมเผยแพร่","ok");window.scrollTo(0,0)}
+/* ---- zip (แบบไม่บีบอัด) ---- */
+const T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),ch=[],ce=[];let off=0;
+ files.forEach(f=>{const nm=enc.encode(f.name),c=crc(f.data),z=f.data.length;
+  const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(12,0x21,true);l.setUint32(14,c,true);l.setUint32(18,z,true);l.setUint32(22,z,true);l.setUint16(26,nm.length,true);
+  ch.push(new Uint8Array(l.buffer),nm,f.data);
+  const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,z,true);d.setUint32(24,z,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);
+  ce.push(new Uint8Array(d.buffer),nm);off+=30+nm.length+z});
+ const cs=ce.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...ch,...ce,new Uint8Array(e.buffer)],{type:"application/zip"})}
+function dl(blob,name){const a=h("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const jsonText=()=>JSON.stringify(Object.assign({},S.data,{issues:sorted()}),null,1);
+function used(){const u=new Set();S.data.issues.forEach(m=>{if(m.cover)u.add(m.cover);if(m.share)u.add(m.share);(m.blocks||[]).forEach(b=>{if(b.src)u.add(b.src);if(b.t==="pair"){u.add(b.a.src);u.add(b.b.src)}})});return u}
+function check(){const w=[];S.data.issues.forEach(m=>{(m.blocks||[]).forEach(b=>{if(b.t==="img"&&!b.src)w.push("ฉบับ "+m.no+": มีภาพเดี่ยวที่ยังไม่ได้เลือกไฟล์");if(b.t==="pair"&&(!b.a.src||!b.b.src))w.push("ฉบับ "+m.no+": มีภาพคู่ที่ยังไม่ครบสองภาพ")})});return w}
+$("jsonBtn").onclick=()=>dl(new Blob([jsonText()],{type:"application/json"}),"mags.json");
+$("zipBtn").onclick=async()=>{const w=check();if(w.length&&!confirm("พบปัญหา:\n"+w.join("\n")+"\n\nดาวน์โหลดต่อไปหรือไม่?"))return;
+ const files=[{name:"data/mags.json",data:new TextEncoder().encode(jsonText())}],u=used();let n=0;
+ for(const p of Object.keys(S.pending)){if(!u.has(p))continue;const b=atob(S.pending[p].split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);files.push({name:p,data:a});n++}
+ dl(zip(files),"mags-upload.zip");say("ดาวน์โหลดแล้ว: mags.json + ภาพใหม่ "+n+" ภาพ — แตกไฟล์แล้วอัปโฟลเดอร์ data และ img ขึ้น GitHub","ok")};
+$("resetBtn").onclick=async()=>{if(!confirm("ทิ้งฉบับร่างและภาพที่รอไว้ในเครื่องนี้ทั้งหมด แล้วโหลดข้อมูลล่าสุดจากเว็บ? (ใช้หลังอัปขึ้น GitHub แล้วเท่านั้น)"))return;try{await DB.del("state")}catch(e){}S={data:{issues:[]},pending:{}};say("");await fromWeb();render()};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+boot();
+</script></body></html>

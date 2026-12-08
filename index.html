@@ -401,6 +401,20 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pmlist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}.pmlist a{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(47,154,143,.12);text-decoration:none;font-size:15px;font-weight:600;color:inherit}
 </style>
 <style id="v32">.read p.opn{font-weight:700;font-size:22px;line-height:1.75;margin:12px 0 20px}@media(max-width:520px){.read p.opn{font-size:20px}}</style>
+<style id="mags-css">
+.mfeat{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px;margin:8px 0 18px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.mfeat .mcvw{align-self:start}.mfeat .mcv,.mth img,.mhead>img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 3px 10px rgba(14,80,70,.22)}
+.mfeat .kick{font-size:14px;font-weight:700;color:var(--leaf)}.mfeat h3{font-size:22px;margin:2px 0 4px}.mfeat .msb{font-size:17px;color:var(--mute);margin:0 0 6px;line-height:1.55}
+.mth{width:100%;align-self:start}.mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mag .mbtns .btn{padding:6px 14px;font-size:15px}
+.mstrip{display:flex;gap:14px;align-items:center;margin:14px 0 4px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.mstrip img{width:54px;height:auto;border-radius:4px;flex:none;box-shadow:0 2px 6px rgba(14,80,70,.25)}.mstrip small{display:block;font-size:13px;font-weight:700;color:var(--leaf);line-height:1.4}.mstrip b{display:block;font-size:18px;line-height:1.4}.mstrip .go{font-weight:700;color:var(--link)}
+.mrd p,.mrd li{font-size:20px;line-height:1.95}.mrd h1{font-size:30px;line-height:1.35;margin:8px 0 2px}.mrd h2{font-size:23px;margin:34px 0 8px;color:var(--link)}.mrd .msub{font-size:21px;color:var(--mute);line-height:1.5;margin:0 0 6px}.mrd .mby{margin:2px 0 8px}
+.mhead{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:end;margin-bottom:4px}.mhead.nocv{grid-template-columns:1fr}.mhead>img{cursor:zoom-in}
+.mrd .mlead{font-size:21px;font-weight:700;line-height:1.85;margin:18px 0 8px}.mrd .mpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.mrd .mpair .gf{margin:0}
+.mrd .gf .rimg{cursor:zoom-in}.mrd .gf figcaption{font-size:16px}.mrd .mend{margin-top:30px;padding:16px 18px;border-radius:12px;background:var(--soft);font-weight:700;text-align:center}
+.mzoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}.mzoom img{max-width:100%;max-height:82vh;border-radius:8px}.mzoom p{color:#fff;font-size:17px;line-height:1.6;margin:10px 0 0;text-align:center;max-width:720px}
+@media(max-width:600px){.mfeat{grid-template-columns:104px 1fr;gap:12px;padding:12px}.mfeat h3{font-size:19px}.mrd .mpair{grid-template-columns:1fr}.mhead{grid-template-columns:76px 1fr}.mrd h1{font-size:26px}.mrd p,.mrd li{font-size:19px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">ข้ามไปเนื้อหา</a>
@@ -414,7 +428,7 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 <main id="main" tabindex="-1">
 <div id="v-home">
 <div class="band2"><div class="wrap"><div class="hs"><div class="hm" id="hm"><i class="hp" id="hp"></i><div class="ht"><span class="hc" id="hc"></span><h2 id="hh"></h2><p id="hq"></p></div></div><div class="hn" id="hn"></div></div></div></div>
-<div class="wrap"><section id="latest"><div class="sh"><h2>ข่าว • คลิป ล่าสุดจากชุมชน</h2><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div id="fmore"></div></section></div>
+<div class="wrap"><div id="magstrip" class="hide"></div><section id="latest"><div class="sh"><h2>ข่าว • คลิป ล่าสุดจากชุมชน</h2><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div id="fmore"></div></section></div>
 <div class="wrap">
 <section id="yr"><div class="sh"><h2>วิถีกวย</h2></div>
 <p class="mute" style="margin:0 0 14px">วิถีของชาวกวยบ้านโพธิ์กระสังข์ รวบรวมจากการบันทึกและคำบอกเล่าของผู้เฒ่าในชุมชน จัดเป็น 8 เสา เลือกเสาแล้วเลือกหัวข้อเพื่อดูเรื่องราวและคำกวยที่เกี่ยวข้อง ส่วนเรื่องที่มาและแผ่นดินอยู่ในหัวข้อ “ผลงานและผู้เขียน” ด้านล่าง</p>
@@ -465,7 +479,7 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 <button type="button" role="tab" id="wt-about" data-w="about" aria-selected="false" aria-controls="about" tabindex="-1"><i aria-hidden="true">✍️</i><b>ผู้เขียนและเว็บนี้</b><small>ใครทำ ติดต่อได้ที่ไหน</small></button>
 </div>
 <div class="wp" id="clips" role="tabpanel" aria-labelledby="wt-clips"><p class="mute wl">คลิปสารคดี ข่าว และเพลงของบ้านเรา กดที่ภาพเพื่อดูบน YouTube ได้เลย</p><div class="chips" id="vchips"></div><div class="grid" id="cgrid"></div><div id="vmore"></div></div>
-<div class="wp hide" id="mags" role="tabpanel" aria-labelledby="wt-mags"><h3 class="wh">ผลงานเขียนในนิตยสารทางอีศาน <span class="mute">คอลัมน์ กะนากวย (The Way of Kuay)</span></h3><p class="mute">ผลงานเขียนและภาพถ่ายโดยขวัญชิต โพธิ์กระสังข์ ตั้งแต่ ก.ย. 2568 เท่าที่รวบรวมได้ในขณะนี้ (ยังไม่รวมฉบับที่ 165 และ 170) บทสรุปด้านล่างเรียบเรียงใหม่โดยย่อ อ่านฉบับเต็มได้ในนิตยสาร</p><div class="chips" id="mchips"></div><div id="mlist"></div><p style="margin-top:14px"><a class="wbtn" href="https://www.e-shann.com" target="_blank" rel="noopener"><i aria-hidden="true">📖</i>เว็บไซต์ทางอีศาน e-shann.com</a></p></div>
+<div class="wp hide" id="mags" role="tabpanel" aria-labelledby="wt-mags"><h3 class="wh">ผลงานเขียนในนิตยสารทางอีศาน <span class="mute">คอลัมน์ กะนากวย (The Way of Kuay)</span></h3><p class="mute">ผลงานเขียนและภาพถ่ายโดยขวัญชิต โพธิ์กระสังข์ ตั้งแต่ ก.ย. 2568 เท่าที่รวบรวมได้ในขณะนี้ (ยังไม่รวมฉบับที่ 165 และ 170) บทสรุปด้านล่างเรียบเรียงใหม่โดยย่อ อ่านฉบับเต็มได้ในนิตยสาร</p><div id="mfeat"></div><div class="chips" id="mchips"></div><div id="mlist"></div><p style="margin-top:14px"><a class="wbtn" href="https://www.e-shann.com" target="_blank" rel="noopener"><i aria-hidden="true">📖</i>เว็บไซต์ทางอีศาน e-shann.com</a></p></div>
 <div class="wp hide" id="hub" role="tabpanel" aria-labelledby="wt-hub"><div class="panel"><p>ผลงานของ <b>ขวัญชิต โพธิ์กระสังข์</b> ในฐานะผู้ผลิตสารคดี รายการทีวี และเพลง ที่เล่าเรื่องของพื้นที่บ้านเรา ชายแดน และอีสานชายแดน รวมไว้เป็นเพลย์ลิสต์ กดแล้วเปิดดูบน YouTube ได้เลย</p><h4 class="pg pg-d"><i aria-hidden="true">🎞️</i>สารคดี</h4><div class="pls"><a class="pl pl-d" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-a5QYJwWtMC65smqJprzzkN" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>สารคดี ที่นี่บ้านเรา</b><small>เพลย์ลิสต์บน YouTube</small></span></a><a class="pl pl-d" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-ZI2CQLFFXBYn78t7y0rE7T" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>สารคดี อยู่ดีมีแฮง</b><small>เพลย์ลิสต์บน YouTube</small></span></a><a class="pl pl-d" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-YBE3kPqCb6frGimv_bNlaS" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>สารคดี คนชายแดน</b><small>เพลย์ลิสต์บน YouTube</small></span></a></div><h4 class="pg pg-n"><i aria-hidden="true">📰</i>ข่าว</h4><div class="pls"><a class="pl pl-n" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-Y5LLzuESf_23teeHSwsHKH" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>ข่าว นักข่าวพลเมือง</b><small>เพลย์ลิสต์บน YouTube</small></span></a><a class="pl pl-n" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-ad-1So3bnfQhiY9g_pOk9t" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>ข่าว คุณเล่าเราขยาย</b><small>เพลย์ลิสต์บน YouTube</small></span></a></div><h4 class="pg pg-m"><i aria-hidden="true">🎵</i>เพลง</h4><div class="pls"><a class="pl pl-m" href="https://www.youtube.com/playlist?list=PLcx0VcPxAS-aMkhIrvPCPWFIGvioFzj_t" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>เพลง คนชายแดน</b><small>เพลย์ลิสต์บน YouTube</small></span></a><a class="pl pl-m" href="https://www.youtube.com/watch?v=ra0w1brCLJ0&list=PLcx0VcPxAS-aMkhIrvPCPWFIGvioFzj_t" target="_blank" rel="noopener"><span class="yt"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span><span class="ptx"><b>เพลงประกอบสารคดี ที่นี่โพธิ์กระสังข์ ที่นี่บ้านเรา</b><small>เพลย์ลิสต์บน YouTube</small></span></a></div></div></div>
 <div class="wp hide" id="about" role="tabpanel" aria-labelledby="wt-about"><div class="panel"><h2>เกี่ยวกับเว็บนี้</h2><p><b>ที่นี่โพธิ์กระสังข์</b> เป็นพื้นที่กลางของคนบ้านโพธิ์กระสังข์ ต.โพธิ์กระสังข์ อ.ขุนหาญ จ.ศรีสะเกษ รวบรวมข่าว คลิป เรื่องเล่าวิถีกวย และคำศัพท์กวย พร้อมช่องทางแจ้งเหตุ ปักหมุด และติดตามเรื่องที่แจ้งเข้ามา</p><ul class="steps"><li><b>ใครดูแล:</b> ทีมงานเพจและ LINE “ที่นี่โพธิ์กระสังข์” ไม่ได้สังกัดหน่วยงานรัฐหรือท้องถิ่น</li><li><b>เรื่องที่แจ้งเข้ามา:</b> แสดงบนเว็บเฉพาะเรื่องที่ผู้แจ้งอนุญาตและทีมงานตรวจแล้ว</li><li><b>ข้อมูลที่ส่งเข้ามา:</b> อ่านว่าเก็บอะไร ใช้ทำอะไร ได้ที่ <a href="privacy.html" target="_blank" rel="noopener">พื้นที่ของเรา</a></li><li><b>พบข้อมูลคลาดเคลื่อน:</b> บอกทีมงานทาง LINE ได้เลย ทีมงานจะช่วยตรวจและแก้ไข</li></ul><p><a class="btn line" id="abLine">💬 คุยกับทีมงานทาง LINE</a></p></div><div class="panel"><h2>ผู้เขียนและผู้สื่อสาร</h2><p><b>ขวัญชิต โพธิ์กระสังข์</b> แอดมินเพจ “ที่นี่โพธิ์กระสังข์” คนบ้านเราที่ทำงานเพื่อบ้านเรา ไม่ได้สังกัดหน่วยงานรัฐหรือท้องถิ่น ทำหน้าที่เป็นสื่อกลางส่งต่อข้อมูลและเสียงของชุมชน</p><ul class="steps"><li>นักเขียนประจำคอลัมน์ <b>กะนากวย (The Way of Kuay)</b> นิตยสารทางอีศาน</li><li>นักข่าวพลเมือง Thai PBS</li><li>ผู้ผลิตสารคดีอิสระ และเขียนบทความส่งเว็บไซต์ต่างๆ เพื่อบ้านเรา</li><li>ผลงานเขียนในทางอีศานต่อเนื่องตั้งแต่ ก.ย. 2568 (ดูหัวข้อ <a href="#mags" onclick="go('home','mags');return false">ผลงานเขียนในทางอีศาน</a>) เช่น “โซดโธระ” (ก.ค. 2569), “ถักทอสายใยชายแดน” (ส.ค. 2569) และล่าสุดฉบับ ต.ค. 2569</li></ul><p class="mute">คอลัมน์ในเพจ: แจ้งข่าวโพธิ์กระสังข์ • วัฒน์กวย</p></div></div>
 </section>
@@ -590,13 +604,59 @@ const MG=[
 [163,"พ.ย. 2568","เปิดบ้านการเรียนรู้ ปัญญาชนคนขุนหาญ: จากรากเหง้า สู่โลกอนาคต","72–76","เยาวชนและการศึกษา","โรงเรียนขุนหาญวิทยาสรรค์นำภูมิปัญญาท้องถิ่นมาเป็นฐานโครงงานนักเรียน แม้ต้องหยุดเรียนช่วงตึงเครียด",""],
 [162,"ต.ค. 2568","ชวนเพื่อนดำนา: รวมพลังเครือข่าย ปักดำความหวังคนชายแดน","82–87","เกษตรและชุมชน","เครือข่ายนักสื่อสารชายแดนลงนาข้าวไรซ์เบอร์รี่ที่ไร่อิงกัน ใช้ท้องนาเป็นพื้นที่พบปะและเรียนรู้",""],
 [161,"ก.ย. 2568","พลังแห่งศรัทธาและวัฒนธรรม: ถอดรหัสงานสมโภชตราตั้งเจ้าคณะตำบล ณ วัดบ้านตาจวน","50–55","วัฒนธรรมและความเชื่อ","ชุมชนกวยบ้านตาจวนร่วมแรงจัดงาน ร้อยดอกสะแบง ขบวนแห่ และพิธีฮดสรง",""]];
-let mf="ทั้งหมด";
-function rMags(){const cats=["ทั้งหมด",...new Set(MG.map(m=>m[4]))];
+let mf="ทั้งหมด",MAGS=null;
+/* ===== ทางอีศาน: อ่านข้อมูลจาก data/mags.json (แก้ผ่าน admin-mags.html) ถ้าโหลดไม่ได้ใช้รายการ MG ข้างบนแทน ===== */
+const MFB="https://www.facebook.com/profile.php?id=100064004983025";
+const magFull=m=>m.full||(MAGS&&MAGS.fb)||MFB;
+function magList(){if(MAGS&&Array.isArray(MAGS.issues)&&MAGS.issues.length)return MAGS.issues;return MG.map(m=>({id:String(m[0]),no:m[0],month:m[1],title:m[2],pages:m[3],cat:m[4],sum:m[5],cover:"",full:m[6]||"",open:false,blocks:[]}))}
+const magReadable=m=>m.open!==false&&Array.isArray(m.blocks)&&m.blocks.length>0;
+const magSplit=t=>{t=String(t||"");const i=t.indexOf(":");return i>0?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,""]};
+function mBadge(m){const d=el("div","iss");d.append(el("small","","ฉบับที่"),el("b","",String(m.no)),el("small","",m.month));return d}
+function mThumb(m){if(!m.cover)return mBadge(m);const w=el("div","mth"),im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.loading="lazy";im.onerror=()=>w.replaceWith(mBadge(m));w.append(im);return w}
+function mBtns(m){const b=el("div","mbtns");if(magReadable(m)){const a=el("a","btn solid","อ่านบทความในเว็บ");a.href="#/mag/"+m.id;a.onclick=ev=>{ev.preventDefault();openMag(m.id)};b.append(a)}b.append(ext(el("a","btn","ฉบับเต็มในนิตยสาร"),magFull(m)));return b}
+function rMags(){const L=magList(),cats=["ทั้งหมด",...new Set(L.map(m=>m.cat))];
+const fe=L.reduce((a,m)=>!a||m.no>a.no?m:a,null),ft=$("mfeat");
+if(ft){ft.replaceChildren();if(fe){const f=el("div","mfeat"),c=el("div","mcvw");
+if(fe.cover){const im=new Image();im.src=fe.cover;im.alt="ปกทางอีศาน ฉบับที่ "+fe.no;im.className="mcv";im.onerror=()=>c.replaceWith(mBadge(fe));c.append(im)}else c.append(mBadge(fe));
+const t=magSplit(fe.title),b=el("div");b.append(el("div","kick","ฉบับล่าสุด • ฉบับที่ "+fe.no+" • "+fe.month),el("h3","",t[0]));if(t[1])b.append(el("p","msb",t[1]));b.append(el("div","mute",fe.sum||""),el("span","tag","คอลัมน์ กะนากวย • หน้า "+fe.pages),mBtns(fe));f.append(c,b);ft.append(f)}}
 $("mchips").replaceChildren(...cats.map(k=>{const b=el("button","chip"+(k===mf?" on":""),k);b.onclick=()=>{mf=k;rMags()};return b}));
-$("mlist").replaceChildren(...MG.filter(m=>mf==="ทั้งหมด"||m[4]===mf).map(m=>{const d=el("div","mag"),i=el("div","iss"),b=el("div");
-i.append(el("small","","ฉบับที่"),el("b","",String(m[0])),el("small","",m[1]));
-b.append(el("span","tag",m[4]+" • หน้า "+m[3]),el("h3","",m[2]),el("div","mute",m[5]));
-if(m[6])b.append(ext(el("a","fl","อ่านฉบับเต็ม"),m[6]));d.append(i,b);return d}))}
+$("mlist").replaceChildren(...L.filter(m=>m!==fe&&(mf==="ทั้งหมด"||m.cat===mf)).map(m=>{const d=el("div","mag"),b=el("div");
+b.append(el("span","tag",m.cat+" • หน้า "+m.pages),el("h3","",m.title),el("div","mute",m.sum||""));
+b.append(mBtns(m));d.append(mThumb(m),b);return d}))}
+function rMagStrip(){const b=$("magstrip");if(!b)return;b.replaceChildren();const today=new Date().toISOString().slice(0,10);
+const m=magList().find(x=>x.home&&magReadable(x)&&(!x.until||x.until>=today));if(!m){b.classList.add("hide");return}
+const a=el("a","mstrip");a.href="#/mag/"+m.id;a.onclick=ev=>{ev.preventDefault();openMag(m.id)};
+if(m.cover){const im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.onerror=()=>im.remove();a.append(im)}
+const t=magSplit(m.title),d=el("div");d.append(el("small","","📖 ล่าสุดในนิตยสารทางอีศาน • ฉบับที่ "+m.no+" • คอลัมน์ กะนากวย"),el("b","",t[0]),el("span","go","อ่านเรื่องนี้ →"));a.append(d);b.append(a);b.classList.remove("hide")}
+function mZoom(src,cap){const o=el("div","mzoom");o.setAttribute("role","dialog");o.setAttribute("aria-label","ดูภาพขยาย");const im=new Image();im.src=src;im.alt=cap||"";o.append(im);if(cap)o.append(el("p","",cap));
+const k=e=>{if(e.key==="Escape")c()},c=()=>{o.remove();document.removeEventListener("keydown",k)};o.onclick=c;document.addEventListener("keydown",k);document.body.append(o)}
+function mFig(o){const f=el("figure","gf"),im=new Image();im.src=o.src;im.alt=o.cap||"";im.loading="lazy";im.className="rimg";im.onerror=()=>f.remove();im.onclick=()=>mZoom(o.src,o.cap);f.append(im);if(o.cap)f.append(el("figcaption","mute",o.cap));return f}
+function mBlock(b){if(b.t==="h")return el("h2","",b.x);if(b.t==="p")return el("p","",b.x);
+if(b.t==="img")return mFig(b);
+if(b.t==="pair"){const d=el("div","mpair");d.append(mFig(b.a),mFig(b.b));return d}
+if(b.t==="q"){const q=el("blockquote","pq",b.x);if(b.by)q.append(el("cite","",b.by));return q}
+if(b.t==="end")return el("p","mend",b.x);return el("p","",b.x||"")}
+function openMag(id,push){const L=magList(),m=L.find(x=>x.id===String(id));if(!m)return false;
+const r=$("rd");r.replaceChildren();const w=el("div","mrd"),t=magSplit(m.title);r.append(w);
+const hd=el("div","mhead");if(m.cover){const im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.onerror=()=>{im.remove();hd.classList.add("nocv")};im.onclick=()=>mZoom(m.cover,"นิตยสารทางอีศาน ฉบับที่ "+m.no+" • "+m.month);hd.append(im)}else hd.classList.add("nocv");
+const hb=el("div");hb.append(el("div","tag","กะนากวย • The Way of Kuay"),el("div","mute","นิตยสารทางอีศาน ฉบับที่ "+m.no+" • "+m.month+" • หน้า "+m.pages));hd.append(hb);w.append(hd);
+w.append(el("h1","",t[0]));if(t[1])w.append(el("p","msub",t[1]));
+w.append(el("div","mute mby",(MAGS&&MAGS.by)||"เรื่อง/ภาพ : ขวัญชิต โพธิ์กระสังข์"));
+if(magReadable(m)){if(m.lead)w.append(el("p","mlead",m.lead));m.blocks.forEach(b=>w.append(mBlock(b)))}
+else w.append(el("p","",m.sum||""),el("p","mute","เนื้อเรื่องเต็มอ่านได้ในนิตยสารทางอีศาน ฉบับที่ "+m.no));
+const RL=L.filter(magReadable),i=RL.indexOf(m),nb=el("div","rbar");
+const full=ext(el("a","btn solid","อ่านฉบับเต็มในนิตยสาร"),magFull(m));nb.append(full);
+if(i>=0&&RL[i+1]){const a=el("a","btn","← ฉบับก่อนหน้า");a.href="#/mag/"+RL[i+1].id;a.onclick=ev=>{ev.preventDefault();openMag(RL[i+1].id)};nb.append(a)}
+if(i>0){const a=el("a","btn","ฉบับถัดไป →");a.href="#/mag/"+RL[i-1].id;a.onclick=ev=>{ev.preventDefault();openMag(RL[i-1].id)};nb.append(a)}
+const al=el("a","btn","ผลงานทั้งหมดในทางอีศาน");al.href="#/mags";al.onclick=ev=>{ev.preventDefault();history.pushState({kp:1},"","#/mags");go("home","mags")};nb.append(al);r.append(nb);
+const U=s=>location.origin+location.pathname.replace(/[^\/]*$/,"")+"s/m"+encodeURIComponent(m.id)+".html?s="+s,sb=el("div","rbar"),ttl=magSplit(m.title).filter(Boolean).join(" : ");
+const mk=(tx,h,c)=>{const x=el("a","btn "+(c||""),tx);x.href=h;x.target="_blank";x.rel="noopener";return x};
+sb.append(mk("ส่งต่อใน LINE","https://line.me/R/share?text="+encodeURIComponent(ttl+"\n"+U("line")),"solid"),mk("แชร์ Facebook","https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(U("fb"))));
+const cp=el("button","btn","คัดลอกลิงก์");cp.onclick=()=>{const u=U("link");(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{cp.textContent="คัดลอกแล้ว ✓"},()=>{prompt("คัดลอกลิงก์นี้",u)})};sb.append(cp);r.append(sb);
+go("read");try{TRK.pv("/mag/"+m.id,m.title)}catch(e){}if(push!==false)history.pushState({kp:1},"","#/mag/"+m.id);return true}
+function loadMags(){return fetch("data/mags.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j&&Array.isArray(j.issues)&&j.issues.length)MAGS=j;rMags();rMagStrip();const h=location.hash;if(h.indexOf("#/mag/")===0&&!openMag(decodeURIComponent(h.slice(6)),false)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}go("home")}})}
+window.addEventListener("popstate",e=>{const h=location.hash;if(h.indexOf("#/mag/")===0){e.stopImmediatePropagation();if(!openMag(decodeURIComponent(h.slice(6)),false))go("home")}},true);
+{const _gm=go;go=function(v,s){if(v!=="read"&&location.hash.indexOf("#/mag/")===0){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}_gm(v,s)}}
 let cf="เซ (ฮีตคอง)",sf="";
 /* วิถีชีวิตกวย 3 หมวด (ข้อมูลไม่ผูกวันที่ มาจากชีต "วิถีชีวิตกวย" ผ่าน action=life; ถ้ายังไม่มีข้อมูลในชีตจะใช้การ์ดในโค้ด K เดิม) */
 const LCATS=["โพธิ์กระสังข์","ดุงเลิง","กัวออ","วอนึงเต","จาเอม","คองเกลย์","เพลง","ปะนาย"];
@@ -1164,9 +1224,11 @@ function applyContent(items){
   (it.kind==="วิถีกวย"?aa:nn).unshift(o);
   const fe={key:o.k,kind:it.kind==="วิถีกวย"?"a":"n",t:o.title,lbl:String(it.lbl||SL[it.title]||"").trim(),cat:o.cat,s:o.sum||"",lt:o.ltitle,ls:o.lsum,img:o.img,o:o,y:y,at:it.at||"",pin:!!it.pin&&!old,real:!!(it.img||SI[it.title])&&!old};add.unshift(fe);
   if(SI[it.title]&&it.img&&it.img!==SI[it.title]){const t=new Image();t.onerror=()=>{o.img=SI[it.title];fe.img=o.img;rNews();rFeed()};t.src=it.img}});
- const hf=homeFeed();HSIG=hf.map(f=>f.key+(f.pin?"*":"")+(f.lt?"+":"")).join();[...hf].reverse().forEach(f=>add.unshift(f));add.sort((a,b)=>(b.at||"").localeCompare(a.at||""));   /* เรื่องวิถีชีวิต/ปีกวยที่ติ๊กขึ้นหน้าหลัก */
+ const hf=homeFeed();HSIG=hf.map(f=>f.key+(f.pin?"*":"")+(f.lt?"+":"")).join();[...hf].reverse().forEach(f=>add.unshift(f));const nid=f=>+String(f.key).replace(/\D/g,"")||0;add.sort((a,b)=>(b.at||"").localeCompare(a.at||"")||nid(b)-nid(a));   /* วันเดียวกัน → เรื่องที่เพิ่มทีหลัง (เลขรหัสมากกว่า) ขึ้นก่อน */   /* เรื่องวิถีชีวิต/ปีกวยที่ติ๊กขึ้นหน้าหลัก */
  news.splice(0,news.length,...nn);arts.splice(0,arts.length,...aa);DYNV=dv;
- const mix=[];let vi=0;add.forEach((f,i)=>{mix.push(f);if(i%3===2&&ff[vi])mix.push(ff[vi++])});while(vi<ff.length)mix.push(ff[vi++]);   // คลิปแนะนำแทรกทุก 3 เรื่อง
+ /* CFG.feedTop: ชื่อเรื่อง (บางส่วนก็ได้) หรือรหัสเรื่อง ที่ต้องการให้ขึ้นต้นฟีด “ข่าว • คลิป ล่าสุด” เสมอ ไม่ว่าวันที่ในชีตจะเป็นวันไหน (ไม่กระทบภาพใหญ่ 6 ช่อง) */
+ const tpk=[].concat(CFG.feedTop||[]).map(q=>add.find(f=>f.key===q||String(f.t).includes(q))).filter(Boolean),addF=tpk.length?[...new Set(tpk)].concat(add.filter(f=>!tpk.includes(f))):add;
+ const mix=[];let vi=0;addF.forEach((f,i)=>{mix.push(f);if(i%3===2&&ff[vi])mix.push(ff[vi++])});while(vi<ff.length)mix.push(ff[vi++]);   // คลิปแนะนำแทรกทุก 3 เรื่อง
  FEED.splice(0,FEED.length,...mix);
  const byT={};add.forEach(f=>byT[f.t]=f);
 /* ช่องที่ 6 ล็อกไว้ให้เรื่องใน CFG.heroLock (ค่าเริ่มต้น n0 = เรื่อง 250 ล้านบาท) เรื่องใหม่ที่ปักหมุดจะเข้าช่อง 1–5 ดันตัวท้ายของช่อง 1–5 ออก
@@ -1412,7 +1474,7 @@ function readMissNo(){
  const t=el("b","","ไม่พบเรื่องที่เปิดจากลิงก์นั้น");n.append(t,el("div","","เรื่องนี้อาจถูกทีมงานถอดออก หรือพิมพ์ลิงก์ไม่ครบ ลองดูเรื่องล่าสุดด้านล่าง หรือถามทีมงานทาง LINE ได้ครับ"));
  const bar=el("div","rbar"),a=ext(el("a","btn line","💬 ถามทีมงานทาง LINE"),lineMsg("หาเรื่องที่ลิงก์เปิดไม่ได้")),x=el("button","btn","ปิด");x.onclick=()=>n.remove();
  bar.append(a,x);n.append(bar);$("v-home").prepend(n)}
-rHome();try{route()}catch(e){try{console.error(e)}catch(_){}}TRK.start();
+rHome();try{route()}catch(e){try{console.error(e)}catch(_){}}TRK.start();try{loadMags()}catch(e){try{console.error(e)}catch(_){}}
 {const PS=[loadBoard(),loadProducts(),loadEvents(),loadLife(),loadSeed(),loadVideos(),loadContent().then(()=>{rHome();if(!$("v-board").classList.contains("hide"))rBoard()})],
  settle=Promise.allSettled?x=>Promise.allSettled(x):x=>Promise.all(x.map(p=>p.catch(()=>0)));
  settle(PS).then(readMiss)}
