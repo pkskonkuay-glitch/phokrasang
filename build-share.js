@@ -60,7 +60,7 @@ function keyedFromContent(have, contentItems) {
 // บทความทางอีศานจาก data/mags.json → หน้าแชร์ s/m<รหัส>.html (เฉพาะรายการที่เปิดเนื้อเต็มในเว็บ)
 function magItems() {
   const j = readJson("data", "mags.json"); if (!j || !Array.isArray(j.issues)) return [];
-  return j.issues.filter(m => m && m.id && m.title && m.open !== false && Array.isArray(m.blocks) && m.blocks.length).map(m => ({
+  return j.issues.filter(m => m && m.id && m.title && ((m.open !== false && Array.isArray(m.blocks) && m.blocks.length) || (m.showPages !== false && Array.isArray(m.pageImgs) && m.pageImgs.length))).map(m => ({
     k: "m" + m.id, route: "mag", title: m.title + " | ทางอีศาน ฉบับที่ " + m.no, sum: m.sum, img: m.share || m.cover || "", at: ""
   }));
 }

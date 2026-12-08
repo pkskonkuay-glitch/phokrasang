@@ -414,6 +414,9 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .mrd .gf .rimg{cursor:zoom-in}.mrd .gf figcaption{font-size:16px}.mrd .mend{margin-top:30px;padding:16px 18px;border-radius:12px;background:var(--soft);font-weight:700;text-align:center}
 .mzoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}.mzoom img{max-width:100%;max-height:82vh;border-radius:8px}.mzoom p{color:#fff;font-size:17px;line-height:1.6;margin:10px 0 0;text-align:center;max-width:720px}
 @media(max-width:600px){.mfeat{grid-template-columns:104px 1fr;gap:12px;padding:12px}.mfeat h3{font-size:19px}.mrd .mpair{grid-template-columns:1fr}.mhead{grid-template-columns:76px 1fr}.mrd h1{font-size:26px}.mrd p,.mrd li{font-size:19px}}
+.mpg .mpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.mpt{padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;overflow:hidden;font:inherit;color:var(--ink)}.mpt img{width:100%;display:block}.mpt small{display:block;padding:3px;font-size:13px}
+.mpv{position:fixed;inset:0;z-index:70;background:#111;display:flex;flex-direction:column}.mpvt{display:flex;gap:8px;align-items:center;padding:8px 10px;color:#fff;font-size:16px}.mpvt span{flex:1}.mpvb{flex:1;overflow:auto;text-align:center;-webkit-overflow-scrolling:touch}.mpvb img{width:100%;max-width:900px;height:auto;display:block;margin:0 auto}.mpvb.zoom img{width:220%;max-width:none;margin:0}.mpvn{display:flex;gap:10px;padding:8px 10px;justify-content:space-between}.mpvn .btn:disabled{opacity:.4}
+@media(max-width:600px){.mpg .mpgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -609,11 +612,13 @@ let mf="ทั้งหมด",MAGS=null;
 const MFB="https://www.facebook.com/profile.php?id=100064004983025";
 const magFull=m=>m.full||(MAGS&&MAGS.fb)||MFB;
 function magList(){if(MAGS&&Array.isArray(MAGS.issues)&&MAGS.issues.length)return MAGS.issues;return MG.map(m=>({id:String(m[0]),no:m[0],month:m[1],title:m[2],pages:m[3],cat:m[4],sum:m[5],cover:"",full:m[6]||"",open:false,blocks:[]}))}
-const magReadable=m=>m.open!==false&&Array.isArray(m.blocks)&&m.blocks.length>0;
+const magHasText=m=>m.open!==false&&Array.isArray(m.blocks)&&m.blocks.length>0;
+const magHasPages=m=>m.showPages!==false&&Array.isArray(m.pageImgs)&&m.pageImgs.length>0;
+const magReadable=m=>magHasText(m)||magHasPages(m);
 const magSplit=t=>{t=String(t||"");const i=t.indexOf(":");return i>0?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,""]};
 function mBadge(m){const d=el("div","iss");d.append(el("small","","ฉบับที่"),el("b","",String(m.no)),el("small","",m.month));return d}
 function mThumb(m){if(!m.cover)return mBadge(m);const w=el("div","mth"),im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.loading="lazy";im.onerror=()=>w.replaceWith(mBadge(m));w.append(im);return w}
-function mBtns(m){const b=el("div","mbtns");if(magReadable(m)){const a=el("a","btn solid","อ่านบทความในเว็บ");a.href="#/mag/"+m.id;a.onclick=ev=>{ev.preventDefault();openMag(m.id)};b.append(a)}b.append(ext(el("a","btn","ฉบับเต็มในนิตยสาร"),magFull(m)));return b}
+function mBtns(m){const b=el("div","mbtns");if(magReadable(m)){const a=el("a","btn solid",magHasText(m)?"อ่านบทความในเว็บ":"ดูหน้านิตยสารในเว็บ");a.href="#/mag/"+m.id;a.onclick=ev=>{ev.preventDefault();openMag(m.id)};b.append(a)}b.append(ext(el("a","btn","ฉบับเต็มในนิตยสาร"),magFull(m)));return b}
 function rMags(){const L=magList(),cats=["ทั้งหมด",...new Set(L.map(m=>m.cat))];
 const fe=L.reduce((a,m)=>!a||m.no>a.no?m:a,null),ft=$("mfeat");
 if(ft){ft.replaceChildren();if(fe){const f=el("div","mfeat"),c=el("div","mcvw");
@@ -636,14 +641,27 @@ if(b.t==="img")return mFig(b);
 if(b.t==="pair"){const d=el("div","mpair");d.append(mFig(b.a),mFig(b.b));return d}
 if(b.t==="q"){const q=el("blockquote","pq",b.x);if(b.by)q.append(el("cite","",b.by));return q}
 if(b.t==="end")return el("p","mend",b.x);return el("p","",b.x||"")}
+function mPagesSec(m,more){const s=el("section","mpg"),P=m.pageImgs;s.append(el("h2","",more?"ดูหน้านิตยสารต้นฉบับ":"อ่านจากหน้านิตยสาร"),el("p","mute",P.length+" หน้า • แตะภาพเพื่อเปิดอ่านทีละหน้า และกดขยายดูตัวหนังสือ"));
+const g=el("div","mpgrid"),n=P.length>12?6:P.length;
+P.slice(0,n).forEach((p,i)=>{const b=el("button","mpt");b.type="button";b.setAttribute("aria-label",p.cap||("หน้า "+(i+1)));const im=new Image();im.src=p.src;im.alt=p.cap||"";im.loading="lazy";im.onerror=()=>b.remove();b.append(im,el("small","",p.cap||""));b.onclick=()=>mPV(P,i);g.append(b)});
+s.append(g);const bt=el("button","btn solid","เปิดอ่านทีละหน้า"+(P.length>n?" (ทั้ง "+P.length+" หน้า)":""));bt.type="button";bt.onclick=()=>mPV(P,0);s.append(bt);return s}
+function mPV(P,i){let z=0,x0=null;const o=el("div","mpv");o.setAttribute("role","dialog");o.setAttribute("aria-label","อ่านหน้านิตยสาร");
+const top=el("div","mpvt"),cap=el("span"),zb=el("button","btn","ขยาย"),cl=el("button","btn","ปิด ✕"),box=el("div","mpvb"),im=new Image(),nav=el("div","mpvn"),pv=el("button","btn","← หน้าก่อน"),nx=el("button","btn","หน้าถัดไป →");
+[zb,cl,pv,nx].forEach(b=>b.type="button");
+const show=k=>{i=Math.max(0,Math.min(P.length-1,k));im.src=P[i].src;im.alt=P[i].cap||"";cap.textContent=(P[i].cap||"")+" • "+(i+1)+"/"+P.length;box.scrollTop=0;pv.disabled=i===0;nx.disabled=i===P.length-1;if(P[i+1]){const q=new Image();q.src=P[i+1].src}};
+const k=e=>{if(e.key==="Escape")c();else if(e.key==="ArrowRight")show(i+1);else if(e.key==="ArrowLeft")show(i-1)},c=()=>{o.remove();document.removeEventListener("keydown",k);document.body.style.overflow=""};
+zb.onclick=()=>{z=!z;box.classList.toggle("zoom",!!z);zb.textContent=z?"ย่อ":"ขยาย"};cl.onclick=c;pv.onclick=()=>show(i-1);nx.onclick=()=>show(i+1);
+box.addEventListener("touchstart",e=>{x0=!z&&e.touches.length===1?e.touches[0].clientX:null},{passive:true});box.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>70)show(i+(dx<0?1:-1));x0=null},{passive:true});
+top.append(cap,zb,cl);box.append(im);nav.append(pv,nx);o.append(top,box,nav);document.addEventListener("keydown",k);document.body.style.overflow="hidden";document.body.append(o);show(i)}
 function openMag(id,push){const L=magList(),m=L.find(x=>x.id===String(id));if(!m)return false;
 const r=$("rd");r.replaceChildren();const w=el("div","mrd"),t=magSplit(m.title);r.append(w);
 const hd=el("div","mhead");if(m.cover){const im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.onerror=()=>{im.remove();hd.classList.add("nocv")};im.onclick=()=>mZoom(m.cover,"นิตยสารทางอีศาน ฉบับที่ "+m.no+" • "+m.month);hd.append(im)}else hd.classList.add("nocv");
 const hb=el("div");hb.append(el("div","tag","กะนากวย • The Way of Kuay"),el("div","mute","นิตยสารทางอีศาน ฉบับที่ "+m.no+" • "+m.month+" • หน้า "+m.pages));hd.append(hb);w.append(hd);
 w.append(el("h1","",t[0]));if(t[1])w.append(el("p","msub",t[1]));
 w.append(el("div","mute mby",(MAGS&&MAGS.by)||"เรื่อง/ภาพ : ขวัญชิต โพธิ์กระสังข์"));
-if(magReadable(m)){if(m.lead)w.append(el("p","mlead",m.lead));m.blocks.forEach(b=>w.append(mBlock(b)))}
-else w.append(el("p","",m.sum||""),el("p","mute","เนื้อเรื่องเต็มอ่านได้ในนิตยสารทางอีศาน ฉบับที่ "+m.no));
+if(magHasText(m)){if(m.lead)w.append(el("p","mlead",m.lead));m.blocks.forEach(b=>w.append(mBlock(b)))}
+else{w.append(el("p","",m.sum||""));if(!magHasPages(m))w.append(el("p","mute","เนื้อเรื่องเต็มอ่านได้ในนิตยสารทางอีศาน ฉบับที่ "+m.no))}
+if(magHasPages(m))w.append(mPagesSec(m,magHasText(m)));
 const RL=L.filter(magReadable),i=RL.indexOf(m),nb=el("div","rbar");
 const full=ext(el("a","btn solid","อ่านฉบับเต็มในนิตยสาร"),magFull(m));nb.append(full);
 if(i>=0&&RL[i+1]){const a=el("a","btn","← ฉบับก่อนหน้า");a.href="#/mag/"+RL[i+1].id;a.onclick=ev=>{ev.preventDefault();openMag(RL[i+1].id)};nb.append(a)}

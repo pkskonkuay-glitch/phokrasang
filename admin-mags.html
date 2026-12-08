@@ -35,7 +35,7 @@ textarea{min-height:110px;resize:vertical}label{display:block;font-weight:700;ma
  <div class="card"><h2>เผยแพร่ขึ้นเว็บ</h2>
   <p>กด "ดาวน์โหลดชุดไฟล์" จะได้ไฟล์ <code>mags-upload.zip</code> ที่มี <code>data/mags.json</code> และภาพที่เพิ่มใหม่</p>
   <div class="acts"><button class="s" id="zipBtn">ดาวน์โหลดชุดไฟล์ (zip)</button><button class="g" id="jsonBtn">ดาวน์โหลดเฉพาะ mags.json</button><button class="r" id="resetBtn">ทิ้งฉบับร่าง โหลดจากเว็บใหม่</button></div>
-  <ol class="mute" style="margin-top:12px"><li>แตกไฟล์ zip บนเครื่อง จะได้โฟลเดอร์ <code>data</code> และ <code>img</code></li><li>เปิด GitHub → repo <code>phokrasang</code> → Add file → Upload files แล้วลากโฟลเดอร์ทั้งสองลงไป (ไฟล์ชื่อซ้ำจะถูกทับ)</li><li>กด Commit changes รอประมาณ 1–2 นาที แล้วเปิดเว็บดู</li><li>เมื่ออัปแล้ว กด "ทิ้งฉบับร่าง โหลดจากเว็บใหม่" เพื่อเริ่มจากข้อมูลล่าสุด</li></ol></div>
+  <ol class="mute" style="margin-top:12px"><li>แตกไฟล์ zip บนเครื่อง จะได้โฟลเดอร์ <code>data</code> และ <code>img</code> (ถ้าได้หลายไฟล์ zip ให้แตกทีละไฟล์ แล้วอัปตามลำดับเลข ไฟล์สุดท้ายสำคัญที่สุด)</li><li>เปิด GitHub → repo <code>phokrasang</code> → Add file → Upload files แล้วลากโฟลเดอร์ทั้งสองลงไป (ไฟล์ชื่อซ้ำจะถูกทับ)</li><li>กด Commit changes รอประมาณ 1–2 นาที แล้วเปิดเว็บดู</li><li>เมื่ออัปแล้ว กด "ทิ้งฉบับร่าง โหลดจากเว็บใหม่" เพื่อเริ่มจากข้อมูลล่าสุด</li></ol></div>
 </section>
 <section id="editView" class="hide"></section>
 </main>
@@ -57,11 +57,11 @@ function sorted(){return S.data.issues.slice().sort((a,b)=>b.no-a.no||String(a.i
 const imgSrc=p=>S.pending[p]||p;
 function render(){const L=sorted();$("cnt").textContent="("+L.length+" รายการ)";$("items").replaceChildren(...L.map(m=>{
  const th=m.cover?h("img",{src:imgSrc(m.cover),alt:"",onerror(){this.replaceWith(h("div",{class:"nb"},String(m.no)))}}):h("div",{class:"nb"},String(m.no));
- const st=(m.open!==false&&m.blocks&&m.blocks.length)?"มีเนื้อเต็ม "+m.blocks.length+" บล็อก":"ยังไม่มีเนื้อเต็ม";
+ const st=((m.open!==false&&m.blocks&&m.blocks.length)?"มีเนื้อเต็ม "+m.blocks.length+" บล็อก":"ยังไม่มีเนื้อเต็ม")+((m.pageImgs&&m.pageImgs.length)?" • หน้านิตยสาร "+m.pageImgs.length+" หน้า":"");
  return h("div",{class:"it"},th,h("div",{},h("b",{},"ฉบับ "+m.no+" • "+m.title),h("small",{},m.month+" • หน้า "+m.pages+" • "+st+(m.home?" • ขึ้นหน้าแรก":""))),h("div",{class:"acts"},h("button",{class:"sm s",onclick:()=>edit(m.id)},"แก้ไข"),h("button",{class:"sm r",onclick:()=>del(m.id)},"ลบ")))}))}
 async function del(id){if(!confirm("ลบรายการนี้ออกจากฉบับร่าง? (ไฟล์ภาพที่อัปไปแล้วบน GitHub ไม่ถูกลบ)"))return;S.data.issues=S.data.issues.filter(x=>x.id!==id);await persist();render()}
-$("addBtn").onclick=()=>{const no=Math.max(0,...S.data.issues.map(x=>x.no))+1;edit(null,{id:String(no),no,month:"",title:"",pages:"",cat:"",sum:"",cover:"",full:"",open:true,home:false,until:"",lead:"",share:"",blocks:[]})};
-function edit(id,fresh){curNew=!!fresh;cur=fresh||JSON.parse(JSON.stringify(S.data.issues.find(x=>x.id===id)));dirty=false;$("listView").classList.add("hide");$("editView").classList.remove("hide");say("");form();window.scrollTo(0,0)}
+$("addBtn").onclick=()=>{const no=Math.max(0,...S.data.issues.map(x=>x.no))+1;edit(null,{id:String(no),no,month:"",title:"",pages:"",cat:"",sum:"",cover:"",full:"",open:true,home:false,until:"",lead:"",share:"",showPages:true,pageImgs:[],blocks:[]})};
+function edit(id,fresh){curNew=!!fresh;cur=fresh||JSON.parse(JSON.stringify(S.data.issues.find(x=>x.id===id)));if(!Array.isArray(cur.pageImgs))cur.pageImgs=[];if(!Array.isArray(cur.blocks))cur.blocks=[];dirty=false;$("listView").classList.add("hide");$("editView").classList.remove("hide");say("");form();window.scrollTo(0,0)}
 function back(){if(dirty&&!confirm("มีการแก้ที่ยังไม่ได้บันทึก ออกโดยไม่บันทึก?"))return;$("editView").classList.add("hide");$("listView").classList.remove("hide");render();window.scrollTo(0,0)}
 async function pick(file,maxW){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,maxW/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82))};im.onerror=()=>rej(new Error("อ่านภาพไม่ได้"));im.src=u})}
 const uid=()=>Math.random().toString(36).slice(2,8);
@@ -90,6 +90,7 @@ function form(){const v=$("editView");v.replaceChildren();
   field("ขึ้นหน้าแรกถึงวันที่","until",{type:"date",hint:"เว้นว่าง = ขึ้นตลอด"}),
   field("คำโปรย (ย่อหน้าเปิดตัวใหญ่)","lead",{area:1}),
   (()=>{const imgs=allImgs();return h("div",{},h("label",{},"ภาพตอนแชร์ลิงก์ใน LINE/Facebook ",h("small",{},"ภาพแนวนอนจะสวยกว่า")),h("select",{onchange(){cur.share=this.value;dirty=true}},h("option",{value:""},"ใช้ปก"),imgs.map(p=>{const o=h("option",{value:p},p);if(cur.share===p)o.selected=true;return o})))})()));
+ v.append(pagesCard());
  const bk=h("div",{class:"card"},h("h2",{},"เนื้อบทความ ("+cur.blocks.length+" บล็อก)"));
  bk.append(h("div",{class:"note"},h("b",{},"ทางลัด: "),"วางเนื้อทั้งบทความในกล่องข้างล่าง แล้วกด \"แปลงเป็นบล็อก\" — เว้นบรรทัดว่างระหว่างย่อหน้า, ขึ้นต้นบรรทัดด้วย ",h("code",{},"## ")," = หัวข้อย่อย, ",h("code",{},"> คำพูด | ชื่อผู้พูด")," = คำพูดเด่น, ",h("code",{},"== ")," = ข้อความปิดท้าย แล้วค่อยเติมภาพทีหลัง"));
  const ta=h("textarea",{style:"min-height:150px",placeholder:"วางเนื้อบทความที่นี่…"});bk.append(ta,h("div",{style:"margin:8px 0 14px"},h("button",{class:"s",onclick:()=>{const out=bulk(ta.value);if(!out.length){alert("ไม่มีข้อความให้แปลง");return}cur.blocks.push(...out);dirty=true;form()}},"แปลงเป็นบล็อก (ต่อท้าย)")));
@@ -97,6 +98,32 @@ function form(){const v=$("editView");v.replaceChildren();
  bk.append(h("div",{class:"acts",style:"margin-top:12px"},...[["h","+ หัวข้อย่อย"],["p","+ ย่อหน้า"],["img","+ ภาพเดี่ยว"],["pair","+ ภาพคู่"],["q","+ คำพูดเด่น"],["end","+ ปิดท้าย"]].map(([t,l])=>h("button",{class:"g sm",onclick:()=>{cur.blocks.push(t==="img"?{t,src:"",cap:""}:t==="pair"?{t,a:{src:"",cap:""},b:{src:"",cap:""}}:t==="q"?{t,x:"",by:""}:{t,x:""});dirty=true;form()}},l))));
  v.append(bk);
  v.append(h("div",{class:"bar"},h("button",{class:"s",onclick:save},"บันทึกรายการนี้ไว้ในฉบับร่าง"),h("button",{class:"g",onclick:back},"ยกเลิก")))}
+const GH=location.hostname.endsWith("github.io")?location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||"phokrasang"):"pkskonkuay-glitch/phokrasang";
+const pgSort=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+function autoCap(from,force){const st=from||parseInt(String(cur.pages))||1;cur.pageImgs.forEach((p,i)=>{if(force||!p.cap)p.cap="หน้า "+(st+i)})}
+async function addPages(files){const L=[...files].sort((a,b)=>pgSort(a.name,b.name)),st=$("pgst");let n=0;
+ for(const f of L){st.textContent="กำลังย่อภาพ "+(++n)+"/"+L.length+" …";try{const p="img/mags/"+safeId(cur.id)+"/pages/p"+String(cur.pageImgs.length+1).padStart(3,"0")+"-"+uid()+".jpg";S.pending[p]=await pick(f,1100);cur.pageImgs.push({src:p,cap:""})}catch(e){}}
+ autoCap();dirty=true;form()}
+async function ghList(dir){dir=dir.trim().replace(/^\/+|\/+$/g,"");if(!dir){alert("ใส่ชื่อโฟลเดอร์");return}
+ const r=await fetch("https://api.github.com/repos/"+GH+"/contents/"+dir.split("/").map(encodeURIComponent).join("/"));
+ if(!r.ok)throw new Error(r.status===404?"ไม่พบโฟลเดอร์ "+dir+" บน GitHub (ยังไม่ได้อัป หรือพิมพ์ชื่อผิด)":"ดึงรายชื่อไม่ได้ (รหัส "+r.status+") ลองใหม่ภายหลัง");
+ const j=await r.json(),old={};cur.pageImgs.forEach(p=>old[p.src]=p.cap);
+ const names=j.filter(x=>x.type==="file"&&/\.(jpe?g|png|webp)$/i.test(x.name)).map(x=>x.name).sort(pgSort);
+ if(!names.length)throw new Error("โฟลเดอร์นี้ยังไม่มีไฟล์ภาพ");
+ cur.pageImgs=names.map(n=>({src:dir+"/"+n,cap:old[dir+"/"+n]||""}));autoCap();dirty=true;form()}
+function pagesCard(){const c=h("div",{class:"card"},h("h2",{},"หน้านิตยสาร (1 ภาพ = 1 หน้า)"));
+ c.append(h("label",{class:"chk"},h("input",{type:"checkbox",checked:cur.showPages!==false,onchange(){cur.showPages=this.checked;dirty=true}}),"แสดงหน้านิตยสารให้อ่านในเว็บ ",h("small",{style:"font-weight:400"},"(เป็นภาพของนิตยสาร ควรได้รับอนุญาตจากกองบรรณาธิการก่อนเปิด)")));
+ const f=h("input",{type:"file",accept:"image/*",multiple:true});f.onchange=()=>{if(f.files.length)addPages(f.files)};
+ c.append(h("h3",{},"วิธี ก: เลือกไฟล์ภาพหน้าจากเครื่อง (ทำทีเดียวได้หลายไฟล์)"),h("div",{class:"mute"},"เลือกทั้งโฟลเดอร์พร้อมกัน ระบบเรียงตามชื่อไฟล์ (page-0001, page-0002 …) และย่อให้กว้าง 1100 px อัตโนมัติ"),f,h("div",{id:"pgst",class:"mute"}));
+ const gi=h("input",{type:"text",id:"ghdir",value:"img/mags/"+safeId(cur.id)+"/pages"}),gb=h("button",{class:"s",onclick:async()=>{gb.disabled=true;try{await ghList(gi.value)}catch(e){alert(e.message)}gb.disabled=false}},"ดึงรายชื่อไฟล์จาก GitHub");
+ c.append(h("h3",{},"วิธี ข: อัปภาพเองบน GitHub ก่อน แล้วให้ระบบดึงรายชื่อ"),h("div",{class:"mute"},"เหมาะกับไฟล์เยอะ/ฉบับย้อนหลังที่มีไฟล์อยู่แล้ว อัปภาพขึ้นโฟลเดอร์ด้านล่างบน GitHub ให้เสร็จ (Commit แล้ว) จึงกดปุ่ม"),h("label",{},"โฟลเดอร์บน GitHub"),gi,h("div",{style:"margin-top:8px"},gb));
+ if(cur.pageImgs.length){const st=h("input",{type:"number",value:parseInt(String(cur.pages))||1,style:"max-width:110px;display:inline-block"});
+  c.append(h("h3",{},"หน้าทั้งหมด ("+cur.pageImgs.length+" หน้า)"),h("div",{class:"acts",style:"margin-bottom:8px;align-items:center"},h("span",{class:"mute"},"ตั้งเลขหน้าอัตโนมัติ เริ่มที่หน้า"),st,h("button",{class:"g sm",onclick:()=>{autoCap(+st.value||1,true);dirty=true;form()}},"ตั้งคำบรรยาย"),h("button",{class:"r sm",onclick:()=>{if(confirm("เอาหน้าทั้งหมดออกจากรายการนี้? (ไฟล์บน GitHub ไม่ถูกลบ)")){cur.pageImgs=[];dirty=true;form()}}},"ล้างทั้งหมด")));
+  const g=h("div",{style:"display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"});
+  cur.pageImgs.forEach((p,i)=>{const cap=h("input",{type:"text",value:p.cap||"",placeholder:"หน้า…",oninput(){p.cap=this.value;dirty=true}});
+   g.append(h("div",{class:"blk",style:"margin:0;padding:8px"},h("img",{src:imgSrc(p.src),alt:"",style:"width:100%;max-height:170px;object-fit:contain;background:#eee"}),cap,h("div",{class:"acts",style:"margin-top:6px"},h("button",{class:"g sm",onclick:()=>pmove(i,-1)},"◀"),h("button",{class:"g sm",onclick:()=>pmove(i,1)},"▶"),h("button",{class:"r sm",onclick:()=>{cur.pageImgs.splice(i,1);dirty=true;form()}},"ลบ"))))});c.append(g)}
+ return c}
+function pmove(i,d){const j=i+d,L=cur.pageImgs;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];dirty=true;form()}
 function allImgs(){const o=[];cur.blocks.forEach(b=>{if(b.t==="img"&&b.src)o.push(b.src);if(b.t==="pair"){if(b.a.src)o.push(b.a.src);if(b.b.src)o.push(b.b.src)}});return o}
 function bulk(t){const out=[];String(t).replace(/\r/g,"").split(/\n\s*\n/).forEach(par=>{par=par.trim();if(!par)return;
  par.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("## "))out.push({t:"h",x:l.slice(3).trim()});else if(l.startsWith("> ")){const q=l.slice(2).split(" | ");out.push({t:"q",x:q[0].trim(),by:(q[1]||"").trim()})}else if(l.startsWith("== "))out.push({t:"end",x:l.slice(3).trim()});else out.push({t:"p",x:l})})});return out}
@@ -130,13 +157,16 @@ function zip(files){const enc=new TextEncoder(),ch=[],ce=[];let off=0;
  return new Blob([...ch,...ce,new Uint8Array(e.buffer)],{type:"application/zip"})}
 function dl(blob,name){const a=h("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 const jsonText=()=>JSON.stringify(Object.assign({},S.data,{issues:sorted()}),null,1);
-function used(){const u=new Set();S.data.issues.forEach(m=>{if(m.cover)u.add(m.cover);if(m.share)u.add(m.share);(m.blocks||[]).forEach(b=>{if(b.src)u.add(b.src);if(b.t==="pair"){u.add(b.a.src);u.add(b.b.src)}})});return u}
+function used(){const u=new Set();S.data.issues.forEach(m=>{if(m.cover)u.add(m.cover);if(m.share)u.add(m.share);(m.blocks||[]).forEach(b=>{if(b.src)u.add(b.src);if(b.t==="pair"){u.add(b.a.src);u.add(b.b.src)}});(m.pageImgs||[]).forEach(p=>u.add(p.src))});return u}
 function check(){const w=[];S.data.issues.forEach(m=>{(m.blocks||[]).forEach(b=>{if(b.t==="img"&&!b.src)w.push("ฉบับ "+m.no+": มีภาพเดี่ยวที่ยังไม่ได้เลือกไฟล์");if(b.t==="pair"&&(!b.a.src||!b.b.src))w.push("ฉบับ "+m.no+": มีภาพคู่ที่ยังไม่ครบสองภาพ")})});return w}
 $("jsonBtn").onclick=()=>dl(new Blob([jsonText()],{type:"application/json"}),"mags.json");
 $("zipBtn").onclick=async()=>{const w=check();if(w.length&&!confirm("พบปัญหา:\n"+w.join("\n")+"\n\nดาวน์โหลดต่อไปหรือไม่?"))return;
- const files=[{name:"data/mags.json",data:new TextEncoder().encode(jsonText())}],u=used();let n=0;
- for(const p of Object.keys(S.pending)){if(!u.has(p))continue;const b=atob(S.pending[p].split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);files.push({name:p,data:a});n++}
- dl(zip(files),"mags-upload.zip");say("ดาวน์โหลดแล้ว: mags.json + ภาพใหม่ "+n+" ภาพ — แตกไฟล์แล้วอัปโฟลเดอร์ data และ img ขึ้น GitHub","ok")};
+ const u=used(),imgs=[];
+ for(const p of Object.keys(S.pending)){if(!u.has(p))continue;const b=atob(S.pending[p].split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);imgs.push({name:p,data:a})}
+ const js={name:"data/mags.json",data:new TextEncoder().encode(jsonText())},PER=90,parts=[];let c=[];
+ imgs.forEach(f=>{if(c.length>=PER){parts.push(c);c=[]}c.push(f)});if(c.length>=PER){parts.push(c);c=[]}c.push(js);parts.push(c);
+ parts.forEach((fs,i)=>setTimeout(()=>dl(zip(fs),parts.length>1?"mags-upload-"+(i+1)+"-of-"+parts.length+".zip":"mags-upload.zip"),i*1200));
+ say(parts.length>1?"ดาวน์โหลด "+parts.length+" ไฟล์ (GitHub รับครั้งละไม่เกิน 100 ไฟล์) — อัปตามลำดับเลข 1 → "+parts.length+" ไฟล์สุดท้ายมี mags.json ถ้าเบราว์เซอร์ถามให้กดอนุญาตดาวน์โหลดหลายไฟล์":"ดาวน์โหลดแล้ว: mags.json + ภาพใหม่ "+imgs.length+" ภาพ — แตกไฟล์แล้วอัปโฟลเดอร์ data และ img ขึ้น GitHub","ok")};
 $("resetBtn").onclick=async()=>{if(!confirm("ทิ้งฉบับร่างและภาพที่รอไว้ในเครื่องนี้ทั้งหมด แล้วโหลดข้อมูลล่าสุดจากเว็บ? (ใช้หลังอัปขึ้น GitHub แล้วเท่านั้น)"))return;try{await DB.del("state")}catch(e){}S={data:{issues:[]},pending:{}};say("");await fromWeb();render()};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 boot();
