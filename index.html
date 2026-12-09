@@ -405,7 +405,7 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .mfeat{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px;margin:8px 0 18px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
 .mfeat .mcvw{align-self:start}.mfeat .mcv,.mth img,.mhead>img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 3px 10px rgba(14,80,70,.22)}
 .mfeat .kick{font-size:14px;font-weight:700;color:var(--leaf)}.mfeat h3{font-size:22px;margin:2px 0 4px}.mfeat .msb{font-size:17px;color:var(--mute);margin:0 0 6px;line-height:1.55}
-.mth{width:100%;align-self:start}.mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mag .mbtns .btn{padding:6px 14px;font-size:15px}
+.mth{width:100%;align-self:start;position:relative}.mcvw{position:relative}.mnb{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 6px;text-align:center;line-height:1.25;color:#fff;border-radius:0 0 6px 6px;background:linear-gradient(to top,rgba(6,44,38,.94) 0%,rgba(6,44,38,.88) 62%,rgba(6,44,38,0) 100%);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}.mnb b{display:block;font:800 16px/1.25 Boon,system-ui,sans-serif;color:var(--gold)}.mnb span{display:block;font-size:13px;font-weight:700}.mfeat .mnb{padding-top:22px}.mfeat .mnb b{font-size:19px}.mfeat .mnb span{font-size:15px}.mag{grid-template-columns:110px 1fr}@media(max-width:600px){.mag{grid-template-columns:92px 1fr}.mnb b{font-size:14px;white-space:nowrap}.mnb span{font-size:12px}.mfeat .mnb b{font-size:16px}.mfeat .mnb span{font-size:13px}}.mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.mag .mbtns .btn{padding:6px 14px;font-size:15px}
 .mstrip{display:flex;gap:14px;align-items:center;margin:14px 0 4px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
 .mstrip img{width:54px;height:auto;border-radius:4px;flex:none;box-shadow:0 2px 6px rgba(14,80,70,.25)}.mstrip small{display:block;font-size:13px;font-weight:700;color:var(--leaf);line-height:1.4}.mstrip b{display:block;font-size:18px;line-height:1.4}.mstrip .go{font-weight:700;color:var(--link)}
 .mrd p,.mrd li{font-size:20px;line-height:1.95}.mrd h1{font-size:30px;line-height:1.35;margin:8px 0 2px}.mrd h2{font-size:23px;margin:34px 0 8px;color:var(--link)}.mrd .msub{font-size:21px;color:var(--mute);line-height:1.5;margin:0 0 6px}.mrd .mby{margin:2px 0 8px}
@@ -608,7 +608,7 @@ const MG=[
 [162,"ต.ค. 2568","ชวนเพื่อนดำนา: รวมพลังเครือข่าย ปักดำความหวังคนชายแดน","82–87","เกษตรและชุมชน","เครือข่ายนักสื่อสารชายแดนลงนาข้าวไรซ์เบอร์รี่ที่ไร่อิงกัน ใช้ท้องนาเป็นพื้นที่พบปะและเรียนรู้",""],
 [161,"ก.ย. 2568","พลังแห่งศรัทธาและวัฒนธรรม: ถอดรหัสงานสมโภชตราตั้งเจ้าคณะตำบล ณ วัดบ้านตาจวน","50–55","วัฒนธรรมและความเชื่อ","ชุมชนกวยบ้านตาจวนร่วมแรงจัดงาน ร้อยดอกสะแบง ขบวนแห่ และพิธีฮดสรง",""]];
 let mf="ทั้งหมด",MAGS=null;
-/* ===== ทางอีศาน: อ่านข้อมูลจาก data/mags.json (แก้ผ่าน admin-mags.html) ถ้าโหลดไม่ได้ใช้รายการ MG ข้างบนแทน ===== */
+/* ===== ทางอีศาน: อ่านข้อมูลจาก data/mags.json (แก้ผ่าน admin.html แท็บ ทางอีศาน) ถ้าโหลดไม่ได้ใช้รายการ MG ข้างบนแทน ===== */
 const MFB="https://www.facebook.com/profile.php?id=100064004983025";
 const magFull=m=>m.full||(MAGS&&MAGS.fb)||MFB;
 function magList(){if(MAGS&&Array.isArray(MAGS.issues)&&MAGS.issues.length)return MAGS.issues;return MG.map(m=>({id:String(m[0]),no:m[0],month:m[1],title:m[2],pages:m[3],cat:m[4],sum:m[5],cover:"",full:m[6]||"",open:false,blocks:[]}))}
@@ -617,12 +617,13 @@ const magHasPages=m=>m.showPages!==false&&Array.isArray(m.pageImgs)&&m.pageImgs.
 const magReadable=m=>magHasText(m)||magHasPages(m);
 const magSplit=t=>{t=String(t||"");const i=t.indexOf(":");return i>0?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,""]};
 function mBadge(m){const d=el("div","iss");d.append(el("small","","ฉบับที่"),el("b","",String(m.no)),el("small","",m.month));return d}
-function mThumb(m){if(!m.cover)return mBadge(m);const w=el("div","mth"),im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no;im.loading="lazy";im.onerror=()=>w.replaceWith(mBadge(m));w.append(im);return w}
+function mNb(m){const d=el("div","mnb");d.setAttribute("aria-hidden","true");d.append(el("b","","ฉบับที่ "+m.no),el("span","",m.month||""));return d}
+function mThumb(m){if(!m.cover)return mBadge(m);const w=el("div","mth"),im=new Image();im.src=m.cover;im.alt="ปกทางอีศาน ฉบับที่ "+m.no+" "+(m.month||"");im.loading="lazy";im.onerror=()=>w.replaceWith(mBadge(m));w.append(im,mNb(m));return w}
 function mBtns(m){const b=el("div","mbtns");if(magReadable(m)){const a=el("a","btn solid",magHasText(m)?"อ่านบทความในเว็บ":"ดูหน้านิตยสารในเว็บ");a.href="#/mag/"+m.id;a.onclick=ev=>{ev.preventDefault();openMag(m.id)};b.append(a)}b.append(ext(el("a","btn","ฉบับเต็มในนิตยสาร"),magFull(m)));return b}
 function rMags(){const L=magList(),cats=["ทั้งหมด",...new Set(L.map(m=>m.cat))];
 const fe=L.reduce((a,m)=>!a||m.no>a.no?m:a,null),ft=$("mfeat");
 if(ft){ft.replaceChildren();if(fe){const f=el("div","mfeat"),c=el("div","mcvw");
-if(fe.cover){const im=new Image();im.src=fe.cover;im.alt="ปกทางอีศาน ฉบับที่ "+fe.no;im.className="mcv";im.onerror=()=>c.replaceWith(mBadge(fe));c.append(im)}else c.append(mBadge(fe));
+if(fe.cover){const im=new Image();im.src=fe.cover;im.alt="ปกทางอีศาน ฉบับที่ "+fe.no+" "+(fe.month||"");im.className="mcv";im.onerror=()=>c.replaceWith(mBadge(fe));c.append(im,mNb(fe))}else c.append(mBadge(fe));
 const t=magSplit(fe.title),b=el("div");b.append(el("div","kick","ฉบับล่าสุด • ฉบับที่ "+fe.no+" • "+fe.month),el("h3","",t[0]));if(t[1])b.append(el("p","msb",t[1]));b.append(el("div","mute",fe.sum||""),el("span","tag","คอลัมน์ กะนากวย • หน้า "+fe.pages),mBtns(fe));f.append(c,b);ft.append(f)}}
 $("mchips").replaceChildren(...cats.map(k=>{const b=el("button","chip"+(k===mf?" on":""),k);b.onclick=()=>{mf=k;rMags()};return b}));
 $("mlist").replaceChildren(...L.filter(m=>m!==fe&&(mf==="ทั้งหมด"||m.cat===mf)).map(m=>{const d=el("div","mag"),b=el("div");
