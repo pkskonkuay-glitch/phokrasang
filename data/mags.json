@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "fb": "https://www.facebook.com/profile.php?id=100064004983025",
  "site": "https://www.e-shann.com",
  "by": "เรื่อง/ภาพ : ขวัญชิต โพธิ์กระสังข์ เครือข่ายสื่อสาธารณะท้องถิ่นคนชายแดน",
@@ -469,6 +469,14 @@
    "share": "img/mags/172/share.jpg",
    "pageImgs": [
     {
+     "src": "img/mags/172/pages/toc1.jpg",
+     "cap": "สารบัญ (1/2)"
+    },
+    {
+     "src": "img/mags/172/pages/toc2.jpg",
+     "cap": "สารบัญ (2/2)"
+    },
+    {
      "src": "img/mags/172/pages/p62.jpg",
      "cap": "หน้า 62"
     },
@@ -571,13 +579,77 @@
    "pages": "68–82",
    "cat": "ชายแดนและสถานการณ์",
    "sum": "ผ้าป่า ธุงใยแมงมุม อาหารของนักเรียน สวนองุ่นอาร์ตบ้านบ้าน พรมเช็ดเท้าถักมือ ไร่สามัญชน และเขื่อนห้วยตึกชู",
-   "cover": "",
+   "cover": "img/mags/169/cover.jpg",
    "full": "",
    "open": false,
    "home": false,
    "until": "",
    "lead": "",
-   "blocks": []
+   "blocks": [],
+   "share": "img/mags/169/share.jpg",
+   "pageImgs": [
+    {
+     "src": "img/mags/169/pages/p68.jpg",
+     "cap": "หน้า 68"
+    },
+    {
+     "src": "img/mags/169/pages/p69.jpg",
+     "cap": "หน้า 69"
+    },
+    {
+     "src": "img/mags/169/pages/p70.jpg",
+     "cap": "หน้า 70"
+    },
+    {
+     "src": "img/mags/169/pages/p71.jpg",
+     "cap": "หน้า 71"
+    },
+    {
+     "src": "img/mags/169/pages/p72.jpg",
+     "cap": "หน้า 72"
+    },
+    {
+     "src": "img/mags/169/pages/p73.jpg",
+     "cap": "หน้า 73"
+    },
+    {
+     "src": "img/mags/169/pages/p74.jpg",
+     "cap": "หน้า 74"
+    },
+    {
+     "src": "img/mags/169/pages/p75.jpg",
+     "cap": "หน้า 75"
+    },
+    {
+     "src": "img/mags/169/pages/p76.jpg",
+     "cap": "หน้า 76"
+    },
+    {
+     "src": "img/mags/169/pages/p77.jpg",
+     "cap": "หน้า 77"
+    },
+    {
+     "src": "img/mags/169/pages/p78.jpg",
+     "cap": "หน้า 78"
+    },
+    {
+     "src": "img/mags/169/pages/p79.jpg",
+     "cap": "หน้า 79"
+    },
+    {
+     "src": "img/mags/169/pages/p80.jpg",
+     "cap": "หน้า 80"
+    },
+    {
+     "src": "img/mags/169/pages/p81.jpg",
+     "cap": "หน้า 81"
+    },
+    {
+     "src": "img/mags/169/pages/p82.jpg",
+     "cap": "หน้า 82"
+    }
+   ],
+   "showPages": true
   },
   {
    "id": "168",
@@ -587,13 +659,49 @@
    "pages": "38–45",
    "cat": "วัฒนธรรมและความเชื่อ",
    "sum": "ฤดูเกี่ยวข้าวกับรถเกี่ยว พิธีเซนรถ เซนเลา และบุญดุงเญื๊อะ ที่เทคโนโลยีเดินเคียงคู่ศรัทธา",
-   "cover": "",
+   "cover": "img/mags/168/cover.jpg",
    "full": "",
    "open": false,
    "home": false,
    "until": "",
    "lead": "",
-   "blocks": []
+   "blocks": [],
+   "share": "img/mags/168/share.jpg",
+   "pageImgs": [
+    {
+     "src": "img/mags/168/pages/p38.jpg",
+     "cap": "หน้า 38"
+    },
+    {
+     "src": "img/mags/168/pages/p39.jpg",
+     "cap": "หน้า 39"
+    },
+    {
+     "src": "img/mags/168/pages/p40.jpg",
+     "cap": "หน้า 40"
+    },
+    {
+     "src": "img/mags/168/pages/p41.jpg",
+     "cap": "หน้า 41"
+    },
+    {
+     "src": "img/mags/168/pages/p42.jpg",
+     "cap": "หน้า 42"
+    },
+    {
+     "src": "img/mags/168/pages/p43.jpg",
+     "cap": "หน้า 43"
+    },
+    {
+     "src": "img/mags/168/pages/p44.jpg",
+     "cap": "หน้า 44"
+    },
+    {
+     "src": "img/mags/168/pages/p45.jpg",
+     "cap": "หน้า 45"
+    }
+   ],
+   "showPages": true
   },
   {
    "id": "167",
@@ -603,13 +711,49 @@
    "pages": "78–85",
    "cat": "ชายแดนและสถานการณ์",
    "sum": "ชีวิตคนในพื้นที่สีแดงช่วงอพยพ ธ.ค. 2568 ช่องว่างของการเยียวยา และเสียงของคนที่เลือกอยู่กับวัวควายและไร่นา",
-   "cover": "",
+   "cover": "img/mags/167/cover.jpg",
    "full": "",
    "open": false,
    "home": false,
    "until": "",
    "lead": "",
-   "blocks": []
+   "blocks": [],
+   "share": "img/mags/167/share.jpg",
+   "pageImgs": [
+    {
+     "src": "img/mags/167/pages/p78.jpg",
+     "cap": "หน้า 78"
+    },
+    {
+     "src": "img/mags/167/pages/p79.jpg",
+     "cap": "หน้า 79"
+    },
+    {
+     "src": "img/mags/167/pages/p80.jpg",
+     "cap": "หน้า 80"
+    },
+    {
+     "src": "img/mags/167/pages/p81.jpg",
+     "cap": "หน้า 81"
+    },
+    {
+     "src": "img/mags/167/pages/p82.jpg",
+     "cap": "หน้า 82"
+    },
+    {
+     "src": "img/mags/167/pages/p83.jpg",
+     "cap": "หน้า 83"
+    },
+    {
+     "src": "img/mags/167/pages/p84.jpg",
+     "cap": "หน้า 84"
+    },
+    {
+     "src": "img/mags/167/pages/p85.jpg",
+     "cap": "หน้า 85"
+    }
+   ],
+   "showPages": true
   },
   {
    "id": "166",
