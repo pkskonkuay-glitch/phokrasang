@@ -418,7 +418,28 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .mpv{position:fixed;inset:0;z-index:70;background:#111;display:flex;flex-direction:column}.mpvt{display:flex;gap:8px;align-items:center;padding:8px 10px;color:#fff;font-size:16px}.mpvt span{flex:1}.mpvb{flex:1;overflow:auto;text-align:center;-webkit-overflow-scrolling:touch}.mpvb img{width:100%;max-width:900px;height:auto;display:block;margin:0 auto}.mpvb.zoom img{width:220%;max-width:none;margin:0}.mpvn{display:flex;gap:10px;padding:8px 10px;justify-content:space-between}.mpvn .btn:disabled{opacity:.4}
 @media(max-width:600px){.mpg .mpgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
-</head>
+<style id="v38">
+.alertbar{background:#c9372c;color:#fff}
+.alertbar .ab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0}
+.alertbar .abt{font-weight:800;background:#fff;color:#a52a20;border-radius:99px;padding:2px 12px;font-size:15px}
+.alertbar .abh{flex:1 1 230px;text-align:left;background:none;border:0;color:#fff;font:700 17px/1.4 Boon,system-ui,sans-serif;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.alertbar .abd{font-size:15px}
+.alertbar .abm{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:15px;min-height:44px}
+#quick{padding:16px 0 4px}
+#quick .sv2{grid-template-columns:1fr 1fr;gap:10px}
+#quick .sv2 .t{min-height:84px;padding:10px 14px;flex-direction:column}
+#quick .sv2 .t.big{grid-column:span 2;grid-row:auto;min-height:96px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;justify-content:start}
+#quick .sv2 .t.big i{grid-row:1/3;margin:0}
+#quick .sv2 .t.big b,#quick .sv2 .t.big span{text-align:left}
+#quick .sv2 .t svg{width:40px;height:40px}
+.bbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #cfe6e1;box-shadow:0 -4px 16px rgba(10,40,35,.14);grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;background:none;border-radius:12px;font:700 14px/1.2 Boon,system-ui,sans-serif;color:#25423c}
+.bbar button i{font-style:normal;font-size:22px;line-height:1}
+.bbar button.on{background:#d8efe9;color:#0b5a50}
+.bbar button.sub{background:#fc8c2c;color:#2a1500}
+@media(max-width:700px){.bbar{display:grid}body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+@media print{.bbar,.alertbar{display:none}}
+</style></head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">ข้ามไปเนื้อหา</a>
 <header><h1 class="sro">ที่นี่โพธิ์กระสังข์ วิถี ข่าวสารกวยมูไฮ เพื่อทุกคน</h1><div class="bar">
@@ -428,10 +449,12 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 <div id="tbm" class="tbm" role="status" aria-live="polite"></div>
 <div id="menu" class="hide"><div class="mp" id="mlist2"></div></div></header>
 
-<main id="main" tabindex="-1">
-<div id="v-home">
-<div class="band2"><div class="wrap"><div class="hs"><div class="hm" id="hm"><i class="hp" id="hp"></i><div class="ht"><span class="hc" id="hc"></span><h2 id="hh"></h2><p id="hq"></p></div></div><div class="hn" id="hn"></div></div></div></div>
-<div class="wrap"><div id="magstrip" class="hide"></div><section id="latest"><div class="sh"><h2>ข่าว • คลิป ล่าสุดจากชุมชน</h2><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div id="fmore"></div></section></div>
+<noscript><p style="margin:0;padding:16px;background:#fff4e6;font-size:18px">เว็บนี้ต้องเปิด JavaScript จึงจะแสดงข่าวและเรื่องราว กรุณาเปิดใน Chrome หรือ Safari รุ่นปัจจุบัน หรือติดต่อทีมงาน “ที่นี่โพธิ์กระสังข์” ทาง LINE หรือเพจ</p></noscript><main id="main" tabindex="-1">
+<div id="v-home"><div id="alertbar" class="alertbar" role="region" aria-label="เตือนภัยล่าสุด" hidden></div><div class="band2"><div class="wrap"><div class="hs"><div class="hm" id="hm"><i class="hp" id="hp"></i><div class="ht"><span class="hc" id="hc"></span><h2 id="hh"></h2><p id="hq"></p></div></div><div class="hn" id="hn"></div></div></div></div>
+<div class="wrap"><section id="quick" aria-label="ทางลัดหลัก"><div class="sv2">
+<button class="t big a" onclick="go('submit')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z"/></svg></i><b>ส่งเรื่อง • ติดตาม</b><span>แจ้งเหตุ ปักหมุด ส่งข่าว เหตุด่วน และดูความคืบหน้า ถ่ายรูปส่งได้เลย</span></button>
+<a class="t a wide" id="lnT"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g style="fill:var(--bgc)"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg></i><b>คุยกับทีมงาน</b><span>ถามได้ทุกเรื่อง</span></a>
+</div></section><div id="magstrip" class="hide"></div><section id="latest"><div class="sh"><h2>ข่าว • คลิป ล่าสุดจากชุมชน</h2><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div id="fmore"></div></section></div>
 <div class="wrap">
 <section id="yr"><div class="sh"><h2>วิถีกวย</h2></div>
 <p class="mute" style="margin:0 0 14px">วิถีของชาวกวยบ้านโพธิ์กระสังข์ รวบรวมจากการบันทึกและคำบอกเล่าของผู้เฒ่าในชุมชน จัดเป็น 8 เสา เลือกเสาแล้วเลือกหัวข้อเพื่อดูเรื่องราวและคำกวยที่เกี่ยวข้อง ส่วนที่มาและผู้คนอยู่ในหัวข้อ “ผลงานและผู้เขียน” ด้านล่าง</p>
@@ -460,11 +483,7 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 
 
 
-<section id="services"><div class="sh"><h2>ทางลัดที่ใช้บ่อย</h2><span class="mute">กดปุ่มใหญ่ได้เลย</span></div>
-<div class="sv2">
-<button class="t big a" onclick="go('submit')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z"/></svg></i><b>ส่งเรื่อง • ติดตาม</b><span>แจ้งเหตุ ปักหมุด ส่งข่าว เหตุด่วน และดูความคืบหน้า ถ่ายรูปส่งได้เลย</span></button>
-<a class="t a wide" id="lnT"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g style="fill:var(--bgc)"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg></i><b>คุยกับทีมงาน</b><span>ถามได้ทุกเรื่อง</span></a>
-</div>
+<section id="services"><div class="sh"><h2>ทางลัดอื่น ๆ</h2><span class="mute">อัลบั้ม สิทธิ์ ของดี คำศัพท์</span></div>
 <a class="rt" href="album.html" style="background:#b34700"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-5.2-5.2L7 19.5"/></svg></i><span><b>อัลบั้มภาพ กฐินกวยสามัคคี 69</b><small>ภาพงานบุญ 31 ต.ค.–1 พ.ย. 2569 แห่ • บายศรี • ทอดถวาย</small></span></a>
 <a class="rt" href="#/rights" onclick="go('home','rights');return false"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.3"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14.5 9.5h4M14.5 13h4"/></svg></i><span><b>ประกาศและสิทธิ์</b><small>ประกาศหน่วยงาน โครงการ บัตรสวัสดิการ ไฟฟ้าการเกษตร ตรวจข้อมูลนาปี</small></span></a>
 <a class="rt" href="#/products" style="background:#7a3f1d" onclick="go('home','products');return false"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 10h18l-2 10H5L3 10z"/><path d="M7 10l2.2-5M17 10l-2.2-5M9 14v3M12 14v3M15 14v3"/></svg></i><span><b>ของดีบ้านเรา</b><small>ผ้าไหมลายลูกแก้ว จักสานไม้ไผ่ ฝีมือคนบ้านเรา</small></span></a>
@@ -896,7 +915,7 @@ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const lineMsg=t=>"https://line.me/R/oaMessage/"+CFG.lineId+"/?"+encodeURIComponent(t);
 function ext(a,u){a.href=u;a.target="_blank";a.rel="noopener";return a}
 function go(v,s){if(s==="culture")s="yr";if(v!=="read"&&location.hash.indexOf("#/read/")===0){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}["home","board","thread","submit","read"].forEach(k=>$("v-"+k).classList.toggle("hide",k!==v));
-document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));bbSync(v,s);
 if(v==="board")rBoard();if(v==="home")rHome();if(v==="submit")rSubmit();
 if(s)setTimeout(()=>$(s).scrollIntoView({behavior:"smooth"}),30);else window.scrollTo(0,0)}
 function card(o,play){const c=el(o.link||o.body?"a":"div","card");if(o.body){c.href="#/read/"+o.k;c.onclick=e=>{e.preventDefault();openRead(o)}}else if(o.link)ext(c,o.link);
@@ -996,19 +1015,29 @@ function fcard(f){const a=el("a","fc");if(f.kind==="v")ext(a,f.url);else{a.href=
 const t=el("div","fi"),im=new Image();im.alt="";im.loading="lazy";im.onerror=()=>im.remove();im.src=String(f.img).replace(/(drive\.google\.com\/thumbnail\?[^"' ]*?sz=w)1200\b/,"$1640");if(CPOS[f.key])im.style.objectPosition=CPOS[f.key];t.append(im);
 if(f.kind==="v"){const y=el("span","yb");y.innerHTML=YT;t.append(y)}
 const m=el("div","fm");m.innerHTML=FOLD;{const cs=el("span","fmc",f.cat);cs.title=f.cat;m.append(cs)}const vw=vwEl(f.o);if(vw)m.append(vw);a.append(t,el("h3","",f.lt||f.t));if(f.ls)a.append(el("p","fd",f.ls));a.append(m);return a}
-let ff="ทั้งหมด",fn=12;const FC={"ประกาศและสิทธิ์":f=>f.cat==="ประกาศและสิทธิ์","เตือนภัย":f=>f.cat==="เตือนภัย","คนบ้านเรา":f=>f.kind!=="v"&&f.cat==="คนบ้านเรา","งานและพิธี":f=>f.kind==="a"||f.cat==="งานและพิธี","คลิป":f=>f.kind==="v"};
+const FPG=(window.matchMedia&&matchMedia("(max-width:700px)").matches)?6:12; let ff="ทั้งหมด",fn=FPG;const FC={"ประกาศและสิทธิ์":f=>f.cat==="ประกาศและสิทธิ์","เตือนภัย":f=>f.cat==="เตือนภัย","คนบ้านเรา":f=>f.kind!=="v"&&f.cat==="คนบ้านเรา","งานและพิธี":f=>f.kind==="a"||f.cat==="งานและพิธี","คลิป":f=>f.kind==="v"};
 let fy="ทั้งหมด",fq="";
 function rRights(){var l=FEED.filter(function(f){return f.cat==="ประกาศและสิทธิ์"});$("rgrid").replaceChildren.apply($("rgrid"),l.length?l.map(fcard):[el("p","mute","ยังไม่มีรายการในหมวดนี้ ติดตามได้ทาง LINE")])}
-function rFeed(){rRights();$("ddb").textContent=(ff==="ทั้งหมด"?"ทุกหมวดหมู่":ff)+" ▾";$("ydb").textContent=(fy==="ทั้งหมด"?"ทุกปี":"ปี "+fy)+" ▾";
+/* v38: แถบด่วน (เตือนภัยที่ลงภายใน CFG.alertDays วัน ค่าเริ่มต้น 14 หมดอายุเอง) + แถบล่างมือถือ */
+function rAlert(){const bar=$("alertbar");if(!bar)return;const days=+(CFG.alertDays||14),t0=new Date();t0.setHours(0,0,0,0);
+const L=FEED.filter(f=>f.kind!=="v"&&f.cat==="เตือนภัย").map(f=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(f.at||"");return m?{f:f,d:new Date(+m[1]>2400?+m[1]-543:+m[1],+m[2]-1,+m[3])}:null}).filter(x=>x&&x.d.getTime()<=t0.getTime()+864e5&&(t0-x.d)/864e5<=days).sort((a,b)=>b.d-a.d);
+if(!L.length){bar.hidden=true;bar.replaceChildren();return}
+const f=L[0].f,w=el("div","wrap"),r=el("div","ab"),h=el("button","abh",f.t);h.type="button";h.onclick=()=>openF(f);
+r.append(el("span","abt","⚠️ เตือนภัย"),h,el("span","abd","ลงข่าว "+thD(f.at)));
+if(L.length>1){const mo=el("button","abm","ยังมีอีก "+(L.length-1)+" เรื่อง ดูทั้งหมด");mo.type="button";mo.onclick=()=>goFeed("เตือนภัย");r.append(mo)}
+w.append(r);bar.replaceChildren(w);bar.hidden=false}
+function qsearch(){go("home","latest");const b=$("fbar");if(b&&!b.classList.contains("fbo")&&$("fopen"))$("fopen").click();setTimeout(()=>{const q=$("fq");if(q)q.focus()},500)}
+function bbSync(v,sc){document.querySelectorAll("#bbar button").forEach(b=>{const k=b.dataset.k;b.classList.toggle("on",(k==="submit"&&v==="submit")||(k==="news"&&v==="home"&&(!sc||sc==="latest"))||(k==="yr"&&v==="home"&&sc==="yr"))})}
+function rFeed(){rRights();rAlert();$("ddb").textContent=(ff==="ทั้งหมด"?"ทุกหมวดหมู่":ff)+" ▾";$("ydb").textContent=(fy==="ทั้งหมด"?"ทุกปี":"ปี "+fy)+" ▾";
 $("ddx").classList.toggle("hide",ff==="ทั้งหมด"&&fy==="ทั้งหมด"&&!fq);
-$("ddl").replaceChildren(...["ทั้งหมด",...Object.keys(FC)].map(k=>{const b=el("button","",k==="ทั้งหมด"?"ทุกหมวดหมู่":k);b.onclick=()=>{ff=k;fn=12;$("ddl").classList.add("hide");rFeed()};return b}));
+$("ddl").replaceChildren(...["ทั้งหมด",...Object.keys(FC)].map(k=>{const b=el("button","",k==="ทั้งหมด"?"ทุกหมวดหมู่":k);b.onclick=()=>{ff=k;fn=FPG;$("ddl").classList.add("hide");rFeed()};return b}));
 const ys=[...new Set(FEED.map(f=>f.y).filter(Boolean))].sort().reverse();
-$("ydl").replaceChildren(...["ทั้งหมด",...ys].map(k=>{const b=el("button","",k==="ทั้งหมด"?"ทุกปี":"ปี "+k);b.onclick=()=>{fy=k;fn=12;$("ydl").classList.add("hide");rFeed()};return b}));
+$("ydl").replaceChildren(...["ทั้งหมด",...ys].map(k=>{const b=el("button","",k==="ทั้งหมด"?"ทุกปี":"ปี "+k);b.onclick=()=>{fy=k;fn=FPG;$("ydl").classList.add("hide");rFeed()};return b}));
 const q=fq.trim().toLowerCase();
 const l=FEED.filter(f=>(ff==="ทั้งหมด"||(FC[ff]&&FC[ff](f)))&&(fy==="ทั้งหมด"||f.y===fy)&&(!q||(f.t+" "+(f.lt||"")+" "+f.cat+" "+f.s+" "+(f.ls||"")).toLowerCase().includes(q)));
 $("fg").replaceChildren(...l.slice(0,fn).map(fcard));
 const m=$("fmore");m.replaceChildren();if(!l.length)m.append(el("p","mute","ไม่พบรายการที่ตรงกับที่ค้นหา"));
-if(l.length>fn){const b=el("button","btn solid","ดูเพิ่ม ("+(l.length-fn)+" รายการ)");b.onclick=()=>{fn+=12;rFeed()};m.append(b)}}
+if(l.length>fn){const b=el("button","btn solid","ดูเพิ่ม ("+(l.length-fn)+" รายการ)");b.onclick=()=>{fn+=FPG;rFeed()};m.append(b)}}
 const HERO=[];let hi=0,htm;
 function rHero(i){if(!HERO.length)return;hi=i;const f=HERO[i],m=$("hm");
 m.style.backgroundImage=f.big?"url("+f.big+"),url("+f.img+")":"url("+f.img+")";m.style.backgroundPosition=HPOS[f.key]||"center";m.classList.remove("fx");void m.offsetWidth;m.classList.add("fx");
@@ -1156,7 +1185,7 @@ const l=el("a","btn line","เพิ่มเพื่อน LINE OA");l.style.m
 /* ===== เมนูสามขีด (ซ่อนไว้ กดแล้วเลื่อนลงมา) ===== */
 const BARS_='<path d="M4 8h22M4 15h22M4 22h22"/>',XX_='<path d="M7 7l16 16M23 7L7 23"/>';
 window.goPil=function(k){cf=k;sf="";rCul();go("home","yr")};
-const goFeed=function(k){ff=k;fn=12;rFeed();go("home","latest")};
+const goFeed=function(k){ff=k;fn=FPG;rFeed();go("home","latest")};
 const MN=[["🏠","หน้าแรก","",()=>go("home")],
 ["g","① เกิดอะไรขึ้น"],
 ["📰","ข่าวและประกาศ","ล่าสุดจากชุมชน",()=>goFeed("ทั้งหมด")],
@@ -1181,7 +1210,7 @@ $("mlist2").replaceChildren(...MN.map(m=>{if(m[0]==="g")return el("div","mg",m[1
 $("mb").onclick=()=>menu($("menu").classList.contains("hide")?1:0);
 $("menu").onclick=e=>{if(e.target.id==="menu")menu(0)};document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(0)});
 
-$("ddb").onclick=()=>$("ddl").classList.toggle("hide");$("ydb").onclick=()=>$("ydl").classList.toggle("hide");$("ddx").onclick=()=>{ff="ทั้งหมด";fy="ทั้งหมด";fq="";$("fq").value="";fn=12;rFeed()};$("fq").oninput=e=>{fq=e.target.value;fn=12;rFeed()};
+$("ddb").onclick=()=>$("ddl").classList.toggle("hide");$("ydb").onclick=()=>$("ydl").classList.toggle("hide");$("ddx").onclick=()=>{ff="ทั้งหมด";fy="ทั้งหมด";fq="";$("fq").value="";fn=FPG;rFeed()};$("fq").oninput=e=>{fq=e.target.value;fn=FPG;rFeed()};
 document.addEventListener("click",e=>{if(!e.target.closest(".dd")){$("ddl").classList.add("hide");$("ydl").classList.add("hide")}});
 function parseCSV(t){const r=[];let row=[],f="",q=false;
 for(let i=0;i<t.length;i++){const ch=t[i];
@@ -1774,5 +1803,5 @@ footer #foot a.adm{color:#14332e!important;text-decoration:none}
 .kcol,.kcol *{color:#3d5a54}
 .mute{color:#3d5a54}
 </style>
-</body>
+<nav id="bbar" class="bbar" aria-label="เมนูลัด"><button type="button" data-k="news" onclick="go('home','latest')"><i aria-hidden="true">📰</i>ข่าว</button><button type="button" data-k="yr" onclick="go('home','yr')"><i aria-hidden="true">🌾</i>วิถีกวย</button><button type="button" data-k="submit" class="sub" onclick="go('submit')"><i aria-hidden="true">📍</i>ส่งเรื่อง</button><button type="button" data-k="search" onclick="qsearch()"><i aria-hidden="true">🔍</i>ค้นหา</button></nav></body>
 </html>
