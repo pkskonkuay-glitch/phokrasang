@@ -956,7 +956,16 @@ function drawGMap(pb){pb.replaceChildren();const P=pb._pins,fr=document.createEl
  const show=i=>{pb._i=i;fr.src=gmSrc(P[i][1]);fr.title="แผนที่ "+P[i][0];op.href=gmOpen(P[i][1]);pb.querySelectorAll(".gmc").forEach((b,k)=>b.classList.toggle("on",k===i))};
  if(P.length>1){const bar=el("div","gmb");P.forEach((p,i)=>{const b=el("button","gmc",p[0]);b.type="button";b.onclick=()=>show(i);bar.append(b)});pb.append(bar)}
  pb.append(op);show(pb._i<P.length?pb._i:0)}
-function renderBody(r,o,ld0){let ul=null,vg=null,ld=ld0?0:1;o.body.forEach(x=>{if(!x.startsWith("@V"))vg=null;
+/* v44: บรรทัดใต้หัวข้อ "## ดูเพิ่ม" แบ่งด้วย " • " ถ้าตรงกับชื่อเรื่องอื่นในเว็บ จะกลายเป็นปุ่มกดเปิดเรื่องนั้น (ชื่อที่ไม่ตรงยังแสดงเป็นข้อความธรรมดา) */
+function seeAlso(r,x,o){let all=[];try{all=[].concat(news||[],arts||[],PRODUCTS||[],EVTS||[],LIFEOBJ||[])}catch(e){return false}
+ const N=t=>String(t||"").replace(/[\s“”"'‘’]/g,""),T=z=>N(z&&z.title);
+ const parts=x.split(/\s*•\s*/).map(t=>t.trim()).filter(Boolean);if(!parts.length)return false;
+ const hit=parts.map(t=>{const n=N(t);if(n.length<3)return null;const ex=all.filter(z=>z&&z.k!==(o&&o.k)&&T(z)===n);if(ex.length)return ex[0];if(n.length<5)return null;const st=all.filter(z=>z&&z.k!==(o&&o.k)&&T(z).indexOf(n)===0);return st.length===1?st[0]:null});
+ if(!hit.some(Boolean))return false;
+ const bar=el("div","rbar");bar.style.margin="10px 0 18px";
+ parts.forEach((t,i)=>{const z=hit[i];if(z){const b=el("button","btn alt",t+" →");b.type="button";b.onclick=()=>openRead(z);bar.append(b)}else bar.append(el("span","mute",t))});
+ r.append(bar);return true}
+function renderBody(r,o,ld0){let ul=null,vg=null,sa=false,ld=ld0?0:1;o.body.forEach(x=>{if(!x.startsWith("@V"))vg=null;
 if(x.startsWith("@V")){const v=x.slice(2).split("|").map(s=>s.trim());if(v.length>=3){if(!vg){vg=el("div","vstrip");r.append(vg)}const c=el("div","vch"+(v[3]==="main"?" main":""));c.append(el("small","",v[0]),el("b","",v[1]),el("span","",v[2]+" คน"));vg.append(c)}return}
 if(x.startsWith("@S")){ld=1;const v=x.slice(2).split("|").map(s=>s.trim()).filter(Boolean);if(v.length){const g=el("div","step3");v.forEach((s,i)=>{const d=el("div");d.append(el("i","",String(i+1)),el("span","",s));g.append(d)});r.append(g)}ul=null;return}
 if(x.startsWith("@G")){const v=x.slice(2).split("|").map(s=>s.trim());if(v[0]&&v[1]){const p=el("p"),a=el("button","btn alt",v[0]+" →");a.type="button";a.style.margin="0";a.onclick=()=>go("home",v[1]);p.append(a);r.append(p)}ul=null;return}
@@ -970,7 +979,7 @@ if(x.startsWith("@@"))return;
 const mi=/^!\[(.*?)\]\((\S+?)\)\s*$/.exec(x);if(mi&&okSrc(mi[2])){const f=el("figure","pf"),im=new Image();im.src=mi[2];im.alt=mi[1];im.loading="lazy";im.onerror=()=>f.remove();f.append(im);if(mi[1])f.append(el("figcaption","",mi[1]));r.append(f);return}
 if(x.startsWith("> ")){ld=1;const q=el("blockquote","pq"),t=x.slice(2).split(" | ");bd(q,t[0]);if(t[1])q.append(el("cite","",t[1]));r.append(q);return}
 if(x.startsWith("!! ")){ld=1;const q=el("div","hl");bd(q,x.slice(3));r.append(q);return}
-if(x.startsWith("## ")){ld=1;r.append(el("h2","",x.slice(3)))}else if(x.startsWith("### ")){ld=1;r.append(el("h3","",x.slice(4)))}else if(x.startsWith("※"))r.append(el("p","mute",x));else{const pp=el("p");if(!ld){ld=1;if(x.length<=700)pp.className="opn"}bd(pp,x);r.append(pp)}});gmLast(r);}
+if(x.startsWith("## ")){ld=1;sa=/^##\s*ดูเพิ่ม/.test(x);r.append(el("h2","",x.slice(3)))}else if(x.startsWith("### ")){ld=1;sa=false;r.append(el("h3","",x.slice(4)))}else if(x.startsWith("※"))r.append(el("p","mute",x));else{if(sa&&seeAlso(r,x,o))return;const pp=el("p");if(!ld){ld=1;if(x.length<=700)pp.className="opn"}bd(pp,x);r.append(pp)}});gmLast(r);}
 function openRead(o,push){const r=$("rd");r.replaceChildren();const sb=el("div","tag",o.cat);const h=el("h1","",o.ltitle||o.title);const m=el("div","mute",(o.date||"")+(o.meta!=null?o.meta:o.prod?"ผลิตภัณฑ์ชุมชนบ้านโพธิ์กระสังข์":o.dynId?" • ที่นี่โพธิ์กระสังข์":" • ขวัญชิต โพธิ์กระสังข์ (เพจ ที่นี่โพธิ์กระสังข์)"));r.append(sb,h,m);{const vw=vwEl(o);if(vw){vw.classList.add("vwr");r.append(vw)}}
 if(o.img){const im=new Image();im.src=o.img;im.alt="";im.className="rimg";im.onerror=()=>im.remove();r.append(im)}
 renderBody(r,o,1);
