@@ -26,14 +26,35 @@ p{margin:0 0 18px;color:var(--mute)}
 .btn{display:block;min-height:48px;padding:11px 18px;margin:10px 0 0;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--hero);color:var(--hero);background:#fff}
 .btn.p{background:var(--hero);color:#fff}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#wait{display:none}
+html.go #nf{display:none}
+html.go #wait{display:block}
 small{display:block;margin-top:18px;color:var(--mute);font-size:15px}
 footer{padding:14px 16px;text-align:center;color:var(--mute);font-size:14px}
 </style>
+<script>
+/* v43: ลิงก์แชร์ /s/<รหัส>.html ของเรื่องที่เพิ่งลงใหม่ ยังไม่มีไฟล์ (บอต build-share สร้างให้ภายหลัง และ GitHub รันบอตไม่ตรงเวลา)
+   → พาไปเปิดเรื่องนั้นในเว็บหลักทันที (หน้าเว็บหลักดึงเรื่องจากหลังบ้านเอง จึงเปิดได้ทุกเรื่องที่เผยแพร่แล้ว) แทนการขึ้นว่า "ไม่พบหน้านี้" */
+(function(){
+  try{
+    var m=location.pathname.match(/\/s\/([A-Za-z0-9_.:-]{1,40})\.html$/);
+    if(!m)return;
+    var key=m[1],q=(location.search.match(/[?&]s=([a-z]+)/)||[])[1]||"link";
+    var base="https://pkskonkuay-glitch.github.io/phokrasang/";
+    /* รหัสที่รู้จัก: c123 (ข่าว) lf-l12 (วิถีชีวิต) ev-e3 (งานประจำปี) p-g1 (ของดี) n3 a1 (เรื่องเริ่มต้น) m175 (ทางอีศาน) */
+    if(!/^(c\d+|lf-l?\d+|lf-[a-z0-9]+|ev-e?\d+|p-[a-z0-9]+|n\d+|a\d+|l-[a-z0-9]+|m\d+(-\d+)?)$/i.test(key))return;
+    var route=/^m\d/.test(key)?"mag":"read",id=route==="mag"?key.slice(1):key;
+    document.documentElement.className="go";
+    location.replace(base+"?s="+encodeURIComponent(q)+"#/"+route+"/"+encodeURIComponent(id));
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <header>ที่นี่โพธิ์กระสังข์</header>
 <main>
-<div class="card">
+<div class="card" id="wait"><div class="big" aria-hidden="true">📖</div><h1>กำลังเปิดเรื่องนี้…</h1><p>ถ้าหน้าไม่เปลี่ยนใน 3 วินาที กดปุ่มด้านล่าง</p><a class="btn p" href="./">← ไปหน้าแรก</a></div>
+<div class="card" id="nf">
 <div class="big" aria-hidden="true">🧭</div>
 <h1>ไม่พบหน้านี้</h1>
 <p>ลิงก์อาจพิมพ์ผิด หรือเรื่องนี้ถูกย้ายหรือเก็บไปแล้ว กลับไปเริ่มจากหน้าแรกได้เลย</p>
