@@ -61,8 +61,28 @@ function keyedFromContent(have, contentItems) {
 function magItems() {
   const j = readJson("data", "mags.json"); if (!j || !Array.isArray(j.issues)) return [];
   return j.issues.filter(m => m && m.id && m.title && ((m.open !== false && Array.isArray(m.blocks) && m.blocks.length) || (m.showPages !== false && Array.isArray(m.pageImgs) && m.pageImgs.length))).map(m => ({
-    k: "m" + m.id, route: "mag", title: m.title + " | ทางอีศาน ฉบับที่ " + m.no, sum: m.sum, img: m.share || m.cover || "", at: ""
+    k: "m" + m.id, route: "mag", title: m.title + " | ทางอีศาน ฉบับที่ " + m.no, sum: m.sum, img: m.share || m.cover || "", at: "",
+    body: (m.open !== false && Array.isArray(m.blocks)) ? m.blocks.map(z => z.t === "h" ? "## " + z.x : z.t === "q" ? "> " + z.x + (z.by ? " — " + z.by : "") : (z.t === "p" || z.t === "end") ? z.x : "").filter(Boolean).join("\n") : ""
   }));
+}
+
+// v34: แปลงข้อความเรื่อง (สัญลักษณ์ ## • > !! ![]()) เป็น HTML ง่าย ๆ ไว้ในหน้าแชร์ ให้ตัวค้นหา/ตัวอ่านที่ไม่รัน JavaScript เห็นเนื้อเรื่องเต็ม
+function bodyHtml(t) {
+  const lines = String(t || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 400);
+  const out = []; let ul = false; const endUl = () => { if (ul) { out.push("</ul>"); ul = false; } };
+  for (const x of lines) {
+    if (/^@/.test(x)) continue;   // แผนที่/ตัวเลขสรุป/คำสั่งภายใน ไม่ใช่เนื้อเรื่อง
+    let m;
+    if ((m = x.match(/^!\[(.*?)\]\((https:\/\/\S+?)\)\s*$/))) { endUl(); out.push('<figure><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" loading="lazy" style="max-width:100%;height:auto;border-radius:10px">' + (m[1] ? "<figcaption>" + esc(m[1]) + "</figcaption>" : "") + "</figure>"); continue; }
+    if (/^###\s+/.test(x)) { endUl(); out.push("<h3>" + esc(x.replace(/^###\s+/, "")) + "</h3>"); continue; }
+    if (/^##\s+/.test(x)) { endUl(); out.push("<h2>" + esc(x.replace(/^##\s+/, "")) + "</h2>"); continue; }
+    if (/^[•·]\s*/.test(x)) { if (!ul) { out.push("<ul>"); ul = true; } out.push("<li>" + esc(x.replace(/^[•·]\s*/, "")) + "</li>"); continue; }
+    endUl();
+    if (/^>\s*/.test(x)) { out.push("<blockquote>" + esc(x.replace(/^>\s*/, "")) + "</blockquote>"); continue; }
+    if (/^!!\s+/.test(x)) { out.push("<p><strong>" + esc(x.replace(/^!!\s+/, "")) + "</strong></p>"); continue; }
+    out.push("<p>" + esc(x) + "</p>");
+  }
+  endUl(); return out.join("\n");
 }
 
 function page(it) {
@@ -99,6 +119,7 @@ function page(it) {
 <h1 style="font-size:26px;line-height:1.35">${esc(it.title)}</h1>
 <p><img src="${esc(img)}" alt="${esc(clip(it.title, 90))}" style="max-width:100%;height:auto;border-radius:12px"></p>
 <p>${esc(desc)}</p>
+${it.body ? "<article>\n" + bodyHtml(it.body) + "\n</article>" : ""}
 <p><a href="${esc(read)}">อ่านเรื่องเต็มที่เว็บ ${SITE}</a></p>
 </body></html>
 `;
@@ -137,9 +158,9 @@ function page(it) {
   const add = it => { if (it.k && !seen.has(it.k) && it.title) { seen.add(it.k); items.push(it); } };
   keyedFromContent(seen, list(c2)).forEach(add);   // รหัสเก่า (n0/a0…) ที่เรื่องย้ายไปอยู่หลังบ้านแล้ว
   list(c2).filter(x => x.kind !== "คลิป").forEach(x => add({ k: "c" + x.id, title: x.lt || x.title, sum: x.ls || x.sum, img: x.img, at: x.at }));
-  list(e2).forEach(x => add({ k: "ev-" + x.id, title: x.title, sum: x.sum || x.story, img: x.img }));
-  list(p2).forEach(x => add({ k: "p-" + x.id, title: x.title, sum: x.desc || x.story, img: x.img }));
-  list(lf2).forEach(x => add({ k: "lf-" + x.id, title: x.title, sum: x.sum || x.story, img: x.img }));   // วิถีชีวิตกวย (ดุงเลิง/กัวออ/จาเอม)
+  list(e2).forEach(x => add({ k: "ev-" + x.id, title: x.title, sum: x.sum || x.story, img: x.img, body: x.story }));
+  list(p2).forEach(x => add({ k: "p-" + x.id, title: x.title, sum: x.desc || x.story, img: x.img, body: x.story }));
+  list(lf2).forEach(x => add({ k: "lf-" + x.id, title: x.title, sum: x.sum || x.story, img: x.img, body: x.story }));   // วิถีชีวิตกวย (ดุงเลิง/กัวออ/จาเอม)
   // ===== ข้อ 14: ส่งออกข้อมูลเป็นไฟล์นิ่ง data/*.json (หน้าเว็บใช้สำรองเมื่อ Apps Script ช้า/ล่ม) =====
   const dump = (name, j) => { if (j) fs.writeFileSync(path.join(dd, name + ".json"), JSON.stringify(j)); };
   names.forEach(k => dump(k, got[k]));
