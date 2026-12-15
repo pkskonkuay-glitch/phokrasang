@@ -427,7 +427,7 @@ h3:has(>.vmore){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 #bbar button{border:0;background:none;color:var(--ink);font:700 14px/1.3 Boon,system-ui,sans-serif;padding:6px 0;min-height:52px;cursor:pointer}#bbar i{display:block;font-style:normal;font-size:20px}#bbar .m{color:#b34700}
 body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.fab{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}
 </style>
-<style>#services{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}@media(min-width:560px){#services{grid-template-columns:1fr 1fr}}#services .rt{margin-top:0}#services .sh{grid-column:1/-1}</style>
+<style>#services{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}@media(min-width:560px){#services{grid-template-columns:1fr 1fr}}#services .rt{margin-top:0}#services .sh{grid-column:1/-1}#pillars{padding-top:20px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.pgrid{grid-template-columns:repeat(4,1fr)}}.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--pc);color:#fff;border:0;border-radius:14px;padding:14px;min-height:96px;cursor:pointer;font:inherit}.pcard i{font-style:normal;font-size:24px;line-height:1}.pcard b{font-size:17px}.pcard small{font-size:13px;opacity:.92;line-height:1.4}.ntabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}.ntabs button{border:1.5px solid currentColor;background:transparent;border-radius:99px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer;color:inherit}.ntabs button[aria-selected="true"]{background:#0e6b73;color:#fff;border-color:#0e6b73}.ntall{display:flex;justify-content:center;margin:8px 0}</style>
 </head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">ข้ามไปเนื้อหา</a>
@@ -448,34 +448,20 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.fab{bottom:cal
 <a class="t a wide" id="lnT"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g style="fill:var(--bgc)"><circle cx="7.5" cy="10.5" r="1.4"/><circle cx="12" cy="10.5" r="1.4"/><circle cx="16.5" cy="10.5" r="1.4"/></g></svg></i><b>คุยกับทีมงาน</b><span>ถามได้ทุกเรื่อง</span></a>
 </div></div></div>
 <div class="wrap"><p class="mute" style="margin:8px 0 0">🚨 เหตุฉุกเฉิน โทร <b>191</b> ตำรวจ · <b>1669</b> การแพทย์ฉุกเฉิน · <b>199</b> ดับเพลิง</p></div>
-<div class="wrap"><section id="latest"><div class="sh"><h2>มีอะไรใหม่</h2><span class="mute">ข่าว คลิป และนิตยสารล่าสุดจากชุมชน</span><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div id="magstrip" class="hide"></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div id="fmore"></div></section></div>
+<div class="wrap"><section id="latest"><div class="sh"><h2>มีอะไรใหม่</h2><span class="mute">ข่าว คลิป และนิตยสารล่าสุดจากชุมชน</span><button type="button" class="chip" id="fopen" aria-expanded="false" aria-controls="fbar">🔍 ค้นหา / กรอง</button></div><div id="magstrip" class="hide"></div><div class="ntabs" role="tablist" aria-label="ประเภทเรื่องใหม่"><button type="button" role="tab" data-nt="n" aria-selected="false">📰 ข่าว</button><button type="button" role="tab" data-nt="v" aria-selected="false">🎬 คลิป</button><button type="button" role="tab" data-nt="m" aria-selected="false">📖 นิตยสาร</button></div><div class="fb fbc" id="fbar"><div class="dd"><button id="ddb"></button><div id="ddl" class="hide"></div></div><div class="dd"><button id="ydb"></button><div id="ydl" class="hide"></div></div><input id="fq" type="search" placeholder="🔍 ค้นหาข่าว เรื่องเล่า คลิป" aria-label="ค้นหา"><button id="ddx" class="hide">✕ ล้าง</button></div><div class="fg" id="fg"></div><div class="ntall"><button type="button" class="chip" id="ntall">ดูทั้งหมดในหมวดนี้ →</button></div><div id="fmore"></div></section></div>
 <div class="wrap">
 <section id="who"><div class="sh"><h2>กวยโพธิ์กระสังข์ คือใคร</h2><span class="mute">ที่มา • วิถี • เรื่องที่เกิดขึ้น • ทางข้างหน้า</span></div>
 <p class="mute" style="margin:0 0 10px">เริ่มจากตรงนี้ ถ้าอยากรู้ว่าชาวกวยบ้านโพธิ์กระสังข์เป็นใคร มาจากไหน อยู่กันอย่างไร เกิดอะไรขึ้น และกำลังจะไปทางไหน กดแต่ละข้อเพื่ออ่านเรื่องที่เกี่ยวข้อง</p>
 <div class="whoq">
 <a class="rt" href="#/read/lf-l42" data-go="read:lf-l42" style="background:#0e6b73"><i aria-hidden="true">①</i><span><b>เราเป็นใคร</b><small>ชาวกวยบ้านโพธิ์กระสังข์ อยู่ร่วมกับลาว เขมร จีน และลูกเขย สะใภ้จากหลายที่</small></span></a>
-<a class="rt" href="#yr" data-go="pillar:โพธิ์กระสังข์" style="background:#7a2f6e"><i aria-hidden="true">②</i><span><b>มาจากไหน</b><small>ที่มาของชื่อบ้าน ตระกูลหลัก และเรื่องที่ผู้เฒ่าเล่าสืบกันมา</small></span></a>
-<a class="rt" href="#yr" data-go="home:yr" style="background:#2f7d5b"><i aria-hidden="true">③</i><span><b>อยู่อย่างไร</b><small>บ้านเรือน อาหาร ผ้าไหม ทำนา ทำสวน เพลง และการละเล่น</small></span></a>
-<a class="rt" href="#yr" data-go="pillar:กัวออ|เซ (ฮีตคอง)" style="background:#b34700"><i aria-hidden="true">④</i><span><b>เกิดอะไรขึ้น</b><small>ประเพณีตลอดปี พิธีตามช่วงชีวิต และข่าวล่าสุดของชุมชน</small></span></a>
+<a class="rt" href="#/culture" data-go="pillar:โพธิ์กระสังข์" style="background:#7a2f6e"><i aria-hidden="true">②</i><span><b>มาจากไหน</b><small>ที่มาของชื่อบ้าน ตระกูลหลัก และเรื่องที่ผู้เฒ่าเล่าสืบกันมา</small></span></a>
+<a class="rt" href="#/culture" data-go="home:yr" style="background:#2f7d5b"><i aria-hidden="true">③</i><span><b>อยู่อย่างไร</b><small>บ้านเรือน อาหาร ผ้าไหม ทำนา ทำสวน เพลง และการละเล่น</small></span></a>
+<a class="rt" href="#/culture" data-go="pillar:กัวออ|เซ (ฮีตคอง)" style="background:#b34700"><i aria-hidden="true">④</i><span><b>เกิดอะไรขึ้น</b><small>ประเพณีตลอดปี พิธีตามช่วงชีวิต และข่าวล่าสุดของชุมชน</small></span></a>
 <a class="rt" href="#/vocab" data-go="pillar:ปะนาย|คลังคำศัพท์" style="background:#4a3f8f"><i aria-hidden="true">⑤</i><span><b>จะไปทางไหน</b><small>ภาษากวยและเรื่องราวที่ลูกหลานจะสืบต่อ เปิดคลังคำศัพท์ได้เลย</small></span></a>
 </div>
 <p class="whoa"><button type="button" class="chip" data-go="home:latest">📰 ข่าวล่าสุดของชุมชน</button> <button type="button" class="chip" data-go="route:submit">📣 ฝากเรื่อง ภาพเก่า ถึงทีมงาน</button></p>
 </section>
-<section id="yr"><div class="sh"><h2>วิถีกวย</h2></div>
-<p class="mute" style="margin:0 0 14px">วิถีของชาวกวยบ้านโพธิ์กระสังข์ รวบรวมจากการบันทึกและคำบอกเล่าของผู้เฒ่าในชุมชน จัดเป็น 8 เสา เลือกเสาแล้วเลือกหัวข้อเพื่อดูเรื่องราวและคำกวยที่เกี่ยวข้อง หากอยากอ่านเรื่องเล่าและบทความเพิ่มเติม ดูได้ที่ส่วน “ผลงานและผู้เขียน” ด้านล่าง</p>
-<div class="ktabs" id="cchips" role="tablist" aria-label="หมวดวิถีกวย"></div>
-<div class="kpanel" id="kpanel" role="tabpanel">
-<p class="lead" id="cintro"></p>
-<div class="ksub" id="ksub" role="tablist" aria-label="หัวข้อย่อยของกัวออ" hidden></div>
-<p class="mute ssub" id="ssub" hidden></p>
-<p class="mute" id="ylg" style="margin:0 0 8px">☀️ สุริยคติ = วันที่ตายตัวตามปฏิทินสากล • 🌙 จันทรคติ = ตามข้างขึ้นข้างแรม วันที่เปลี่ยนทุกปี เลื่อนดูได้</p>
-<div class="yr" id="yrl"></div>
-<div class="grid" id="cgr"></div>
-<div class="kvr" id="kvr"></div>
-<p class="mute kcol" id="kwl" hidden></p>
-</div>
-<div id="kv" class="kpanel kpv" role="tabpanel" hidden></div>
-</section>
+<section id="pillars"><div class="sh"><h2>วิถีกวย 8 เสา</h2><span class="mute">เลือกเสาเพื่ออ่านเรื่องราวในหน้าของเสา</span></div><div class="pgrid"><button type="button" class="pcard" data-p="โพธิ์กระสังข์" style="--pc:#7a3f6b"><i aria-hidden="true">👥</i><b>โพธิ์กระสังข์</b><small>ที่มา ผู้คน อาชีพ</small></button><button type="button" class="pcard" data-p="ดุงเลิง" style="--pc:#9a5b12"><i aria-hidden="true">🏡</i><b>ดุงเลิง</b><small>บ้านเรือน สถานที่ พื้นที่สำคัญ</small></button><button type="button" class="pcard" data-p="กัวออ" style="--pc:#0e6b73"><i aria-hidden="true">🙏</i><b>กัวออ</b><small>อยู่ดีสมบูรณ์</small></button><button type="button" class="pcard" data-p="วอนึงเต" style="--pc:#b5530f"><i aria-hidden="true">🧵</i><b>วอนึงเต</b><small>งานฝีมือและภูมิปัญญา</small></button><button type="button" class="pcard" data-p="จาเอม" style="--pc:#c9462e"><i aria-hidden="true">🍲</i><b>จาเอม</b><small>อาหารการกิน</small></button><button type="button" class="pcard" data-p="คองเกลย์" style="--pc:#9a4f1d"><i aria-hidden="true">🪁</i><b>คองเกลย์</b><small>ของเล่นและการละเล่น</small></button><button type="button" class="pcard" data-p="เพลง" style="--pc:#3f7a4f"><i aria-hidden="true">🎵</i><b>เพลง</b><small>เพลงและดนตรี</small></button><button type="button" class="pcard" data-p="ปะนาย" style="--pc:#1c4f7d"><i aria-hidden="true">🗣️</i><b>ปะนาย</b><small>ภาษา</small></button></div></section>
 
 
 <section class="sw hide" id="products"><div class="sh"><h2>ของดีบ้านเรา</h2><span class="mute">ฝีมือคนบ้านโพธิ์กระสังข์</span></div><p class="mute">ผ้าไหมที่ทอด้วยลายของบ้านเรา และเครื่องจักสานไม้ไผ่ฝีมือผู้เฒ่า หน้านี้บอกว่ามีอะไร ใครทำ ราคาประมาณเท่าไหร่ ไม่ได้ขายสินค้า ถ้าสนใจทักทีมงานทาง LINE ทีมงานจะช่วยประสานกับช่างให้</p><div class="chips" id="pchips"></div><div class="grid" id="pgrid"></div></section>
@@ -513,6 +499,23 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.fab{bottom:cal
 </section>
 </div></div>
 
+<div id="v-pillar" class="wrap hide">
+<section id="yr"><button type="button" class="back" style="padding:0;margin:0 0 8px" onclick="goBack()">← หน้าแรก</button><div class="sh"><h2 id="pTitle">วิถีกวย</h2></div>
+<p class="mute" style="margin:0 0 14px">วิถีของชาวกวยบ้านโพธิ์กระสังข์ รวบรวมจากการบันทึกและคำบอกเล่าของผู้เฒ่าในชุมชน จัดเป็น 8 เสา เลือกเสาแล้วเลือกหัวข้อเพื่อดูเรื่องราวและคำกวยที่เกี่ยวข้อง หากอยากอ่านเรื่องเล่าและบทความเพิ่มเติม ดูได้ที่ส่วน “ผลงานและผู้เขียน” ด้านล่าง</p>
+<div class="ktabs" id="cchips" role="tablist" aria-label="หมวดวิถีกวย"></div>
+<div class="kpanel" id="kpanel" role="tabpanel">
+<p class="lead" id="cintro"></p>
+<div class="ksub" id="ksub" role="tablist" aria-label="หัวข้อย่อยของกัวออ" hidden></div>
+<p class="mute ssub" id="ssub" hidden></p>
+<p class="mute" id="ylg" style="margin:0 0 8px">☀️ สุริยคติ = วันที่ตายตัวตามปฏิทินสากล • 🌙 จันทรคติ = ตามข้างขึ้นข้างแรม วันที่เปลี่ยนทุกปี เลื่อนดูได้</p>
+<div class="yr" id="yrl"></div>
+<div class="grid" id="cgr"></div>
+<div class="kvr" id="kvr"></div>
+<p class="mute kcol" id="kwl" hidden></p>
+</div>
+<div id="kv" class="kpanel kpv" role="tabpanel" hidden></div>
+</section>
+</div>
 <div id="v-board" class="wrap hide"><section>
 <div class="sh"><h2>ติดตามเรื่องที่แจ้งเข้ามา</h2><button class="btn solid" onclick="go('submit')">ส่งเรื่องใหม่</button></div>
 <p class="mute" id="bnote">แสดงเฉพาะเรื่องที่ผู้แจ้งอนุญาตและทีมงานตรวจแล้ว เรื่องของคุณที่ไม่ได้แสดงที่นี่ ถามความคืบหน้าทาง LINE โดยพิมพ์เลขติดตาม</p>
@@ -921,7 +924,7 @@ const $=i=>document.getElementById(i);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const lineMsg=t=>"https://line.me/R/oaMessage/"+CFG.lineId+"/?"+encodeURIComponent(t);
 function ext(a,u){a.href=u;a.target="_blank";a.rel="noopener";return a}
-function go(v,s){if(s==="culture")s="yr";if(v!=="read"&&location.hash.indexOf("#/read/")===0){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}["home","board","thread","submit","read"].forEach(k=>$("v-"+k).classList.toggle("hide",k!==v));
+function go(v,s){if(v==="home"&&(s==="yr"||s==="culture")){v="pillar";s=undefined}if(s==="culture")s="yr";if(v!=="read"&&location.hash.indexOf("#/read/")===0){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}["home","board","thread","submit","read","pillar"].forEach(k=>$("v-"+k).classList.toggle("hide",k!==v));if(v==="pillar")window.scrollTo(0,0);
 document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
 if(v==="board")rBoard();if(v==="home")rHome();if(v==="submit")rSubmit();
 if(s)setTimeout(()=>$(s).scrollIntoView({behavior:"smooth"}),30);else window.scrollTo(0,0)}
@@ -1798,5 +1801,21 @@ footer #foot a.adm{color:#14332e!important;text-decoration:none}
 .mute{color:#3d5a54}
 </style>
 <script>(function(){var b=document.getElementById("wbody"),t=document.getElementById("wtog");if(!b||!t)return;function set(o){b.classList.toggle("hide",!o);t.setAttribute("aria-expanded",o?"true":"false");t.textContent=o?"▲ ซ่อนผลงานและผู้เขียน":"▼ เปิดดูผลงานและผู้เขียน";}t.addEventListener("click",function(){set(b.classList.contains("hide"));});if(location.hash==="#works")set(true);window.addEventListener("hashchange",function(){if(location.hash==="#works")set(true);});})();</script>
+<script>(function(){
+window.openPillar=function(name,sub){try{cf=name;sf=sub||"";rCul();var t=document.getElementById("pTitle");if(t)t.textContent=name;}catch(e){}go("pillar");};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;e.preventDefault();openPillar(b.dataset.p);});
+function setT(t){
+ if(t==="m"){var body=document.getElementById("wbody"),tg=document.getElementById("wtog");if(body&&body.classList.contains("hide")&&tg)tg.click();var mt=document.getElementById("wt-mags");if(mt)mt.click();var w=document.getElementById("works");if(w)w.scrollIntoView({behavior:"smooth"});return;}
+ try{ff=t==="v"?"คลิป":"ข่าวสาร";fn=3;rFeed();}catch(e){}
+ document.querySelectorAll("[data-nt]").forEach(function(b){var on=b.dataset.nt===t;b.setAttribute("aria-selected",on?"true":"false");});
+}
+document.querySelectorAll("[data-nt]").forEach(function(b){b.addEventListener("click",function(){setT(b.dataset.nt);});});
+var na=document.getElementById("ntall");if(na)na.addEventListener("click",function(){try{fn=9999;rFeed();}catch(e){}});
+setT("n");
+})();</script>
+<script>(function(){document.addEventListener("click",function(e){var b=e.target.closest("#bbar [data-go]");if(!b)return;e.preventDefault();var g=String(b.dataset.go),n=g.indexOf(":"),k=g.slice(0,n),v=g.slice(n+1);
+if(k==="route"){go(v);return}
+if(k==="home"){if(v==="yr"||v==="culture"){go("home","yr");return}go("home");setTimeout(function(){var t=document.getElementById(v);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},60);}
+});})();</script>
 </body>
 </html>
