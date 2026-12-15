@@ -1034,7 +1034,7 @@ function fcard(f){const a=el("a","fc");if(f.kind==="v")ext(a,f.url);else{a.href=
 const t=el("div","fi"),im=new Image();im.alt="";im.loading="lazy";im.onerror=()=>im.remove();im.src=String(f.img).replace(/(drive\.google\.com\/thumbnail\?[^"' ]*?sz=w)1200\b/,"$1640");if(CPOS[f.key])im.style.objectPosition=CPOS[f.key];t.append(im);
 if(f.kind==="v"){const y=el("span","yb");y.innerHTML=YT;t.append(y)}
 const m=el("div","fm");m.innerHTML=FOLD;{const cs=el("span","fmc",f.cat);cs.title=f.cat;m.append(cs)}const vw=vwEl(f.o);if(vw)m.append(vw);a.append(t,el("h3","",f.lt||f.t));if(f.ls)a.append(el("p","fd",f.ls));a.append(m);return a}
-const FPG=window.matchMedia&&matchMedia("(max-width:700px)").matches?6:12;let ff="ทั้งหมด",fn=FPG;const FC={"ข่าวสาร":"n","วิถีกวย":"a","คลิป":"v","สิทธิ์ที่ควรรู้":"r"};
+const FPG=12;let ff="ทั้งหมด",fn=FPG;const FC={"ข่าวสาร":"n","วิถีกวย":"a","คลิป":"v","สิทธิ์ที่ควรรู้":"r"};
 let fy="ทั้งหมด",fq="";
 function rRights(){var l=FEED.filter(function(f){return f.cat0==="สิทธิ์ที่ควรรู้"});$("rgrid").replaceChildren.apply($("rgrid"),l.length?l.map(fcard):[el("p","mute","ยังไม่มีรายการในหมวดนี้ ติดตามได้ทาง LINE")])}
 function rFeed(){rRights();$("ddb").textContent=(ff==="ทั้งหมด"?"ทุกหมวดหมู่":ff)+" ▾";$("ydb").textContent=(fy==="ทั้งหมด"?"ทุกปี":"ปี "+fy)+" ▾";
@@ -1806,7 +1806,7 @@ window.openPillar=function(name,sub){try{cf=name;sf=sub||"";rCul();var t=documen
 document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;e.preventDefault();openPillar(b.dataset.p);});
 function setT(t){
  if(t==="m"){var body=document.getElementById("wbody"),tg=document.getElementById("wtog");if(body&&body.classList.contains("hide")&&tg)tg.click();var mt=document.getElementById("wt-mags");if(mt)mt.click();var w=document.getElementById("works");if(w)w.scrollIntoView({behavior:"smooth"});return;}
- try{ff=t==="v"?"คลิป":"ข่าวสาร";fn=3;rFeed();}catch(e){}
+ try{ff=t==="v"?"คลิป":"ข่าวสาร";fn=FPG;rFeed();}catch(e){}
  document.querySelectorAll("[data-nt]").forEach(function(b){var on=b.dataset.nt===t;b.setAttribute("aria-selected",on?"true":"false");});
 }
 document.querySelectorAll("[data-nt]").forEach(function(b){b.addEventListener("click",function(){setT(b.dataset.nt);});});
