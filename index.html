@@ -459,6 +459,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.fab{bottom:cal
 </style>
 <style>#latest .sh{flex-wrap:wrap;align-items:center}#latest .sh h2{white-space:nowrap;flex:0 0 auto}#latest .sh .mute{flex:1 1 100%;margin:2px 0 6px}#fopen{white-space:nowrap}</style>
 <style>.whoBox{border-left:4px solid #7a3f6b;background:#f6f1f5;padding:14px 16px;border-radius:8px;margin:0 0 14px;line-height:1.75;color:#1d2b2d}.whoBox b{display:block;font-size:17px;margin-bottom:6px;color:#7a3f6b}</style>
+<style>.lph{margin:0 0 26px}.lphh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #e3dccb}.lphn{color:#9a5b2e;font-size:17px;font-weight:700}.lphh b{font-size:17px;color:#4a2a3e}.lphh small{flex-basis:100%;color:#5d6869;font-size:13px}.lphr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.lphr>.yc{flex:0 0 min(78vw,300px);scroll-snap-align:start;margin:0}.lphr .tg{display:block;font-size:12px;letter-spacing:.2px;color:#8a5a3b;margin-bottom:6px}</style>
 </head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">ข้ามไปเนื้อหา</a>
@@ -834,7 +835,7 @@ function rCul(){
  /* v19: เสาดุงเลิง = ทุกหัวข้อย่อยจัดเป็นกรอบการ์ดเลื่อนดู (หน้าตาเดียวกับ เซ (ฮีตคอง) ตลอดปี) ไม่ต้องกดแท็บหัวข้อย่อย */
  if(P.k==="โพธิ์กระสังข์"&&S==="บุคคลสำคัญ"&&LIFEOBJ.some(o=>o.src.cat===P.k&&(o.src.sub||"")===S)){const kv2=$("kvr");kv2.replaceChildren();VTK++;$("cgr").className="grid";rDung(P,[sb]);relVocab(P,sb,kv2);return} if(["ดุงเลิง","จาเอม","วอนึงเต","คองเกลย์","เพลง"].indexOf(P.k)>=0&&LIFEOBJ.some(o=>o.src.cat===P.k)){$("ksub").hidden=true;$("ssub").hidden=true;const kv=$("kvr");kv.replaceChildren();VTK++;$("cgr").className="grid";rDung(P);relVocab(P,[],kv);return}
  const kvr=$("kvr");kvr.replaceChildren();VTK++;$("cgr").className="grid";
- {const w=$("kwl"),H=LIFEOBJ.length?P.subs.filter(z=>visSubs(P).indexOf(z)<0):[];if(H.length){w.textContent="🌱 กำลังรวบรวม: "+H.map(z=>z[2]).join(" • ");w.hidden=false}else w.hidden=true}
+ {const w=$("kwl"),H=LIFEOBJ.length?P.subs.filter(z=>visSubs(P).indexOf(z)<0):[];if(H.length&&P.k!=="กัวออ"){w.textContent="🌱 กำลังรวบรวม: "+H.map(z=>z[2]).join(" • ");w.hidden=false}else w.hidden=true}
  if(P.k==="ปะนาย"&&S==="คลังคำศัพท์")rLang(kvr);
  if(S==="ผลิตภัณฑ์ชุมชน"){const a=el("a","kvb");a.href="#/products";a.append(el("span","ke","🧶"),(()=>{const t=el("span","kx");t.append(el("b","","ของดีบ้านเรา"),el("small","","ผ้าไหม จักสาน ฝีมือคนบ้านโพธิ์กระสังข์ ใครทำ ราคาประมาณเท่าไหร่"));return t})(),el("span","go","ดูของดีทั้งหมด →"));a.onclick=e=>{e.preventDefault();go("home","products")};kvr.append(a)}
  if(P.k==="กัวออ"&&S==="จากเกิดจนตาย"&&LIFEOBJ.length){$("cgr").replaceChildren();rLifeCards(P,sb,LIFEOBJ.filter(o=>o.src.cat===P.k&&o.src.sub!=="เซ (ฮีตคอง)").sort((a,b)=>lifePhase(a)-lifePhase(b)));relVocab(P,sb,kvr);return}
@@ -1462,10 +1463,14 @@ function rYear(){const L=$("yrl");if(!L)return;if((["ดุงเลิง","จ
 function lifePhase(o){const t=(o.src.title||"")+" "+(o.src.tag||"");if(/ทร้าอ์|รับขวัญ|เกิด/.test(t))return 1;if(/บวช|บูช/.test(t))return 2;if(/เปรย|แต่งงาน|สมา|เยือม|เล้อะอ์|เล๊อะ|สร้างบ้าน|สร้างเรือน/.test(t))return 3;if(/ขวัญ|ละวาย|กะเยือ|ป่วย|หมอ|เจ็บ|บ่ะ|พแทน|เดินทาง|ไปทำงาน|สอบ|ประสบ|ตกใจ|เทือยจา|พระแม่ธรณี|ขุด|ตรัย|เซน/.test(t))return 4;if(/งานศพ|ขมุ้ย|โซด|อลาว|ศพ|ตาย/.test(t))return 5;return 6}
 function rLifeCards(P,sb,L){const Y=$("yrl");if(!Y)return;
  if(!L.length){Y.replaceChildren();return}
- Y.replaceChildren(...L.map(o=>{const e=o.src,d=el("div","yc"),i=el("div","in");
+ const PH=[[1,"เกิด","ทร้าอ์ และการรับขวัญ"],[2,"เติบโต","บวช และการเข้าสู่วัยหนุ่มสาว"],[3,"ครอบครัวและบ้าน","แต่งงาน สร้างบ้าน และการไปมาหาสู่ญาติ"],[4,"ระหว่างทาง","เจ็บป่วย ประสบเหตุ และการเดินทาง"],[5,"ตาย","งานศพและการส่งผู้ล่วงลับ"],[6,"เรื่องอื่น","เรื่องในวิถีชีวิตที่ยังไม่จัดช่วง"]];
+ const card=o=>{const e=o.src,d=el("div","yc"),i=el("div","in");
   if(e.img&&evOk(evSrc(e.img))){const c=el("div","ycov"),im=new Image();im.alt="";im.loading="lazy";im.onerror=()=>c.remove();im.src=evSrc(e.img);c.append(im);d.append(c)}
-  const a=el("a","go","อ่านเรื่องนี้ →");a.href="#/read/"+o.k;a.onclick=ev=>{ev.preventDefault();TRK.ev("life-open/"+o.k);openRead(o)};
-  i.append(el("span","w",e.tag||""),el("h3","",e.title));if(e.sum)i.append(el("p","",e.sum));i.append(a);{const vw=vwEl(o);if(vw){vw.classList.add("vwc");i.append(vw)}}d.append(i);return d}))}
+  i.append(el("small","tg",e.tag||""),el("h3","",e.title));if(e.sum)i.append(el("p","",e.sum));
+  const a=el("a","go","อ่านเรื่องนี้ →");a.href="#/read/"+o.k;a.onclick=ev=>{ev.preventDefault();TRK.ev("life-open/"+o.k);openRead(o)};i.append(a);{const vw=vwEl(o);if(vw){vw.classList.add("vwc");i.append(vw)}}d.append(i);return d};
+ Y.replaceChildren(...PH.map(([n,name,hint])=>{const items=L.filter(o=>lifePhase(o)===n);if(!items.length)return null;
+  const blk=el("section","lph"),h=el("div","lphh");h.append(el("span","lphn",["","①","②","③","④","⑤","⑥"][n]),el("b","",name),el("small","",hint));
+  const r=el("div","lphr");r.append(...items.map(card));blk.append(h,r);return blk}).filter(Boolean))}
 async function loadEvents(){if(!CFG.apiUrl)return;
  const use=L=>{if(!Array.isArray(L)||!L.length)return false;EVTS=L.map(x=>mkEvt(fxO(x)));rYear();try{if(typeof rCul==="function")rCul()}catch(_){}try{homeRefresh()}catch(_){}{const need=location.hash.indexOf("#/read/ev-")===0&&(!window.__evData||$("v-read").classList.contains("hide"));window.__evData=true;if(need)readFrom(location.hash)}return true};   /* v28: ลิงก์ #/read/ev-eN ที่เปิดก่อนโหลดข้อมูล ใช้รหัสชุดสำรองในหน้าซึ่งไม่ตรงกับชีต → เปิดใหม่ด้วยข้อมูลจริงหนึ่งครั้ง */
  let hadE=false;try{hadE=use(JSON.parse(localStorage.getItem(EKEY)||"null"))}catch(e){}
